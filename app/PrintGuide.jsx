@@ -97,7 +97,7 @@ export default function PrintGuide({config:c,colors,onClose}){
    </div>}
    <section className="guide-support" aria-labelledby="guide-support-title">
     <h2 id="guide-support-title">Support the project</h2>
-    <p>Skadis Canvas is free for personal use. If you find it useful, you can leave an optional tip on Buy Me a Coffee. Support does not include a commercial-use license.</p>
+    <p>Skadis Canvas is free for personal use. If you find it useful, use the heart icon at the top right of the canvas or the support button below to leave an optional tip on Buy Me a Coffee. Support does not include a commercial-use license.</p>
     <SupportLink/>
    </section>
    </div>
