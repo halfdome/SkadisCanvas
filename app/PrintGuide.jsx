@@ -1,7 +1,10 @@
 'use client';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Grip, X, Maximize2, Minimize2} from 'lucide-react';
+import Grip from 'lucide-react/icons/grip';
+import X from 'lucide-react/icons/x';
+import Maximize2 from 'lucide-react/icons/maximize-2';
+import Minimize2 from 'lucide-react/icons/minimize-2';
 import ActionButton from './ActionButton.jsx';
 import AdvancedParameters from './AdvancedParameters.jsx';
 import ExportTileLocation from './ExportTileLocation.jsx';

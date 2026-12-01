@@ -1,7 +1,10 @@
 import ParameterHelp from './ParameterHelp.jsx';
 import ActionButton from './ActionButton.jsx';
 import {usageAssumptions} from '../lib/filament-usage.mjs';
-import {Check,LoaderCircle,Pause,RotateCcw} from 'lucide-react';
+import Check from 'lucide-react/icons/check';
+import LoaderCircle from 'lucide-react/icons/loader-circle';
+import Pause from 'lucide-react/icons/pause';
+import RotateCcw from 'lucide-react/icons/rotate-ccw';
 export const weight=g=>g>=1000?`${(g/1000).toFixed(2)} kg`:`${g.toFixed(1)} g`;
 export const length=m=>`${m.toFixed(1)} m`;
 export function UsageNote({usage}){return <p className="usage-note">{usageAssumptions}{usage?.materials.some(m=>m.assumedDensity)&&' Custom filaments assume PLA density (1.24 g/cm³) and 1.75 mm diameter.'}</p>;}
