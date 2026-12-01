@@ -104,8 +104,10 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    <Topic title="Choose available filaments, then reduce the image palette" visual={<ColorDiagram config={c}/> }>
     <Parameters items={[
      ['Filament range','First choose the group you actually plan to use, such as PLA Basic + Matte or PETG Basic + HF. All PLA / All PETG searches the families supported by the selected printer; it does not mean those spools are loaded or on hand.'],
-     ['Number of surface colors','Maximum number of source colors extracted, from 1–32. Fewer colors simplify the artwork; more can retain distinctions but may require more spools and color changes. The source may contain fewer useful colors than the requested number. This is not the printer’s spool capacity.'],
-     ['Match image colors','Finds nearby manufacturer swatches in the chosen range. Several source colors can map to the same filament, so the final filament count can be lower. Changing the range or color count also rematches; it can replace manual choices.']
+     ['Color matching','Preserve artwork selects real filament colors together, giving supported hue families and neutral ink/paper priority. It uses the visible crop at the chosen Surface detail. Classic matching retains the original source extraction and independent swatch matching, including for older saved designs.'],
+     ['Number of surface colors','Surface filament budget from 1–32 in Preserve artwork. Extra slots are used when they improve the image. Classic matching extracts source colors and several may share a filament. More colors can retain distinctions but require more spools and color changes. This is not the printer’s spool capacity.'],
+     ['Texture cleanup','Light gently smooths similar paint shades and reduces noisy color switches. Balanced does more cleanup. Off retains the sampled texture. Strong edges receive protection, but the app does not recognize faces or text: inspect eyes, outlines, lettering and pale accents. Preview and export use the same processed regions across tile seams.'],
+     ['Match image colors','Rebuilds the palette after a crop, resolution or color-budget change. Preserve artwork reports when a color family cannot be adequately represented. Changing the range, color count or cleanup also rematches and can replace manual choices unless kept.']
     ]}/>
     <p>The backing can add another filament beyond the surface colors. Check the final material list against your printer and feeder setup before exporting.</p>
    </Topic>
@@ -114,13 +116,14 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
      ['Filament type','Selects the material family and corresponding slicer preset for that region. Keep compatible materials throughout the surface and backing. A color swatch alone cannot establish material compatibility.'],
      ['Filament color','Select a named manufacturer swatch to set the display color and exported filament name. Compare it with the spool you will actually load.'],
      ['Display color','Manual hexadecimal color for the preview. Editing it creates a custom color within the chosen family. It recolors the assigned region; it does not add a new source region or physically mix materials.'],
+     ['Keep when rematching','Reserves this filament color in Preserve artwork. To add an important missing color, change one surface assignment to that named swatch, check Keep when rematching, then click Match image colors. It must belong to the selected range and fit within the surface-color budget. This keeps a spool choice available; it does not lock an image region. Uncheck it before choosing a range that excludes it.'],
      ['Use source colors as custom filaments','Replaces matched swatches with the extracted source colors. Use it when supplying your own matching spools, not to manufacture an unavailable color. Custom / other brand exports start from Generic PLA; choose the real material preset in the slicer.'],
      ['Undo custom filaments','Restores the assignments saved before applying source colors. Use it immediately if that change was accidental; rematching, changing a surface assignment, uploading artwork or loading settings clears this undo.']
     ]}/>
    </Topic>
    <Topic title="Read color mapping and usage estimates">
     <Parameters items={[
-     ['Source colors → Matched filament','The list beside the canvas pairs the extracted source color with its assigned filament. Source percentages describe the image distribution; they are not grams of printed plastic.'],
+     ['Source colors → Matched filament','The list beside the canvas pairs a representative source color with its assigned filament. In Preserve artwork, percentages follow the processed visible crop. They describe sampled image area, not grams of printed plastic. Manufacturer screen swatches are approximate; they do not predict gloss, opacity, lighting or the effect of backing.'],
      ['Calculating / Calculated','Estimates refresh when artwork, geometry, print layers or filament assignments change. Wait for Calculated before reading the totals. Whole-canvas totals and selected-tile totals cover different scopes.'],
      ['Filaments in this tile','Select a tile to see only its used surface and backing materials, with estimated mass and length. A tile may use fewer colors than the whole canvas.'],
      ['Estimate limits','Model estimates assume the exported infill, walls and shell settings. They exclude purge, prime towers, supports and failed prints. Use the sliced project’s totals for the final spool check.']

@@ -1,9 +1,9 @@
 # Skadis Canvas
 
-Current release: **v1.1** (November 16, 2026).
+Current release: **v1.3.0** (December 1, 2026).
 
 - **v1.0** — the version before November 16, 2026; tagged at `504e1fc`, the last commit before that date in the site history.
-- **v1.1** — today’s board-style and spacer controls, usability improvements, prime-tower sizing, filament estimates, and preview color mapping. Git tags preserve both release snapshots without rewriting prior commits.
+- **v1.1** — board-style and spacer controls, usability improvements, prime-tower sizing, filament estimates, and preview color mapping. Git tags preserve both release snapshots without rewriting prior commits.
 
 A browser app for turning a flat-color illustration into a tiled, multicolor pegboard mural. Built with React and Vinext. Artwork processing and mesh generation run in the browser; the app does not upload images or STL files.
 
@@ -18,7 +18,8 @@ Requires Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Use `pnpm bu
 - **Board with spacers** preserves the supplied 200 × 200.08 mm mesh, including the original outline, slots, and mounting-hole profiles. Defaults are 10 mm spacer height and 15 mm outer diameter; height is adjustable from 2–40 mm and diameter from 10–20 mm. Only the rear spacer section changes; board dimensions and face-down orientation are fixed. Back engraving is currently available on the full flat board only. The reference is unsliced geometry; slicer reinforcement modifiers from the uploaded project are not part of the board shape.
 - Parametric board width, height, thickness, staggered hole pitch and capsule slot dimensions.
 - Configurable rows, columns and installed gaps; defaults to 8 columns × 5 rows of 200 mm tiles with zero gap. One wall-wide hole lattice preserves spacing across seams. Shared-edge mode uses half-slots (and quarter-slots at junctions) that complete at tile seams, while keeping the outer wall perimeter closed. Multiples of the pitch give regular half-slots; arbitrary sizes retain the global lattice with asymmetrically split slots. Inset mode is also available.
-- PNG/JPEG/WebP/SVG artwork, fit/fill, zoom, positioning and 1–32 source colors. Defaults to 8 colors for H3C and 4 for other Bambu models; changing the count rebuilds the palette from the original image. Similar source colors can share a filament.
+- PNG/JPEG/WebP/SVG artwork, fit/fill, zoom, positioning and a 1–32 surface-color budget. Preserve artwork selects unique filament swatches together from the chosen range, using the visible crop and print resolution. It prioritizes distinct supported hues and neutral tones, penalizes both lost and excessive chroma, and reports insufficient color coverage. Keep when rematching reserves selected swatches. Classic matching and older settings retain the original extract-then-match behavior.
+- Light / Balanced / Off texture cleanup. Source-guided smoothing and coherent region assignment reduce paint grain and threshold speckles while protecting strong boundaries. Preview, usage estimates and tile export share one processed wall raster. Cleanup is conservative and does not recognize faces or lettering; inspect important details at the selected physical resolution.
 - Filament estimates in grams and meters for the selected tile, plus an on-demand whole-canvas breakdown. Estimates integrate the generated model cross-sections with 15% infill, two preset-width walls, and exported skin settings, including the 1 mm minimum top skin. Holes, backing, engraving and spacer legs are included; purge, prime towers, supports and failed prints are excluded. Named filaments use their profile density and diameter; custom materials explicitly assume PLA (1.24 g/cm³), 1.75 mm. Design changes invalidate cached totals; whole-canvas estimation is cancellable. Final spool usage must be checked after slicing.
 - Preview sidebars rank the chosen source colors by sampled image share and show numbered matches to unique filaments, with whole-canvas estimated grams. The source count follows the surface-color selection, capped by colors actually extracted; shared material matches are merged and backing is identified separately. On narrow screens the lists move below the full-canvas preview.
 - Landscape coastal sample, whole-wall preview, temporary selection masking, a selected-tile close-up and source-resolution feedback. The print cross-section uses only filament colors actually present in that tile’s exported surface geometry. Controls include keyboard-accessible help bubbles; seam alignment includes an explanatory diagram.
@@ -33,6 +34,16 @@ Requires Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Use `pnpm bu
 
 ## Geometry and orientation
 
+### Artwork color processing
+
+New designs use Preserve artwork with conservative Light cleanup. Finish the crop, set the physical Surface detail, choose the filament range and color budget, then Match image colors. Balanced cleanup is useful for photographed paintings; inspect lettering, eyes and small accents before exporting. Off retains the sampled texture. A crop or detail change updates the sampled preview and prompts a palette rematch.
+
+The optimizer searches actual catalog swatches with a bounded histogram, supported hue/neutral anchors, greedy palette selection and local swaps. Its Oklab-based objective penalizes lost hue distinctions, unwanted neutral color casts and chroma changes in either direction. It is deterministic, but is not a global optimum or semantic object recognition. Near-neutral or small meaningful details can still need a manual filament choice. To reserve a missing color, change a surface assignment to that named swatch, select Keep when rematching and rematch. Pins reserve palette slots rather than locking image regions.
+
+Cleanup applies perceptually gated smoothing, source-guided label coherence and conservative compact-island merging. It never introduces new filament colors or fills transparent pixels. A shared wall raster keeps treatment continuous across tiles; frozen assignment anchors keep manual filament recoloring from changing the region boundaries. The 1.2 mm cleanup footprint is a heuristic, not a nozzle-printability guarantee. Remaining narrow features still need inspection in the sliced layers. Older saved configurations retain Classic matching.
+
+All display colors remain actual catalog swatches; no saturation filter is applied to the filament preview. Screen swatches are not calibrated material measurements. Gloss, lighting, opacity, backing and colored-layer depth require a physical sample.
+
 The image is placed once in installed-wall coordinates, including the gaps. Each tile samples its physical region and quantizes the image to the chosen palette. Horizontal pixel runs are unioned per color with polygon-clipping, intersected with the slotted board footprint, triangulated with earcut and extruded into a thin surface volume. The backing occupies the remaining thickness. Surface regions and backing share boundaries without volume overlap.
 
 Artwork rows go from top to bottom. Model Y goes from bottom to top. Face-down export rotates the model 180 degrees around Y, using `(width − x, y, thickness − z)`. This is a rotation, so triangle winding is preserved and the installed artwork reads correctly. Do not apply an additional mirror in the slicer. Face-up export retains the artwork on top of the backing, so the colored layers print last. For face-up printing, board thickness must be a multiple of layer height to preserve the requested colored-layer count.
@@ -45,7 +56,7 @@ Artwork rows go from top to bottom. Model Y goes from bottom to top. Face-down e
 4. Use the configured first and subsequent layer heights. Inspect the colored layers and small features before printing.
 5. Print one test before committing to the whole wall.
 
-The output is unsliced geometry with machine-specific Bambu project settings. Import and slicing have been validated in Bambu Studio 2.9.1.70. Physical printing has not been tested. The full flat board has no rear spacers or mounting holes. The spacer reference preserves its existing spacers and mounting-hole geometry. Mounting hardware, tile connectors, load rating and structural engineering are not provided. The preview uses an approximate screen raster; exported color boundaries follow the selected mm/pixel sampling. Raster upscaling cannot restore detail. Vector paths are currently rasterized too. Small clipped features may be below the nozzle’s printable width.
+The output is unsliced geometry with machine-specific Bambu project settings. Import and slicing have been validated in Bambu Studio 2.9.1.70. Physical printing has not been tested. The full flat board has no rear spacers or mounting holes. The spacer reference preserves its existing spacers and mounting-hole geometry. Mounting hardware, tile connectors, load rating and structural engineering are not provided. Preserve artwork preview and export use the same processed mm/pixel raster. Classic preview uses a screen raster and may differ slightly from exported sampling. Raster upscaling cannot restore detail. Vector paths are currently rasterized too. Small clipped features may be below the nozzle’s printable width.
 
 Save settings as… opens a native file-location picker in compatible browsers; other browsers use their download settings. Project JSON contains settings but not source artwork; upload the matching image when restoring settings. Browser reloads otherwise reset the project.
 

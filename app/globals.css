@@ -187,3 +187,6 @@ header nav{margin-left:auto}
 .support-link-icon{width:44px;height:44px;flex:none;justify-content:center;padding:0}
 @container(max-width:950px){.compact-toolbar>.support-link-icon{order:2}.compact-toolbar .export-actions{order:1;margin-left:auto}}
 @container(max-width:520px){.compact-toolbar .composition-summary{flex-basis:calc(100% - 54px)}.compact-toolbar>.support-link-icon{order:1}.compact-toolbar .export-actions{order:2}}
+
+/* Artwork color controls keep correction and physical cleanup explicit. */
+.color-method-controls{margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #dce2d7}.color-method-controls .select-label{margin-bottom:12px}.color-match-notice{padding:10px 12px;border-radius:6px;background:#fff2d8;color:#624719;font-size:14px;line-height:1.5}.color-match-notice p{margin:0 0 6px}.color-match-notice p:last-child{margin-bottom:0}.keep-filament{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;color:#425343}.keep-filament input{width:16px;height:16px;accent-color:#365d49}
