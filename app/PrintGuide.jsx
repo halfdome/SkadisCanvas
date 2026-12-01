@@ -6,6 +6,7 @@ import ActionButton from './ActionButton.jsx';
 import AdvancedParameters from './AdvancedParameters.jsx';
 import ExportTileLocation from './ExportTileLocation.jsx';
 import GuideProduction from './GuideProduction.jsx';
+import SupportLink from './SupportLink.jsx';
 import {hasSpacers} from '../lib/board-designs.mjs';
 import {isBambu} from '../lib/project3mf.mjs';
 import {layerPlan} from '../lib/layers.mjs';
@@ -91,6 +92,11 @@ export default function PrintGuide({config:c,colors,onClose}){
    </section>
    <GuideProduction config={c} advanced Step={Step} AssemblyDiagram={AssemblyDiagram}/>
    </div>}
+   <section className="guide-support" aria-labelledby="guide-support-title">
+    <h2 id="guide-support-title">Support the project</h2>
+    <p>Skadis Canvas is free for personal use. If you find it useful, you can leave an optional tip on Buy Me a Coffee. Support does not include a commercial-use license.</p>
+    <SupportLink/>
+   </section>
    </div>
   </div>
  </section>,document.body);
