@@ -56,6 +56,29 @@ test('a main cyan area outranks another lightness of an already represented gree
   assert.ok(!result.palette.includes(darkerGreen));
 });
 
+test('bright cyan keeps its brightness when blue and darker turquoise are available',()=>{
+  const source='#6ae5f7';
+  const result=optimizeFilamentPalette(raster(40,40,()=>source),40,40,
+    catalog(['#ffffff','#a3d8e1','#00b1b7','#56b7e6']),1);
+  assert.deepEqual(result.palette,['#56b7e6']);
+  assert.equal(result.diagnostics.mainColors.find(p=>p.sourceColor===source).matchedColor,'#56b7e6');
+});
+
+test('nearby colors in separate hue families do not crowd a coherent cyan out of eight slots',()=>{
+  // Synthetic bands exercise palette competition without storing user artwork.
+  const colors=['#f3ede6','#c1eab3','#38b471','#c97c50','#a9df5f','#167a64',
+    '#fb5272','#419c4f','#f5f36f','#debe8b','#7789ab','#4ed8f5'];
+  const widths=[30,20,15,12,10,10,8,8,7,7,6,5];
+  const edges=widths.map((_,i)=>widths.slice(0,i+1).reduce((sum,n)=>sum+n,0));
+  const width=edges.at(-1),data=raster(width,40,x=>colors[edges.findIndex(edge=>x<edge)]);
+  const result=optimizeFilamentPalette(data,width,40,catalog(colors),8);
+  assert.ok(result.palette.includes('#4ed8f5'));
+  assert.ok(result.palette.includes('#f3ede6'));
+  assert.ok(result.palette.includes('#38b471'));
+  assert.ok(result.palette.includes('#fb5272'));
+  assert.equal(new Set(result.palette).size,8);
+});
+
 test('adjacent green and teal form independent principal colors even at similar lightness',()=>{
   const colors=['#72b865','#56b7a3'];
   const data=raster(80,40,x=>colors[x<40?0:1]);
