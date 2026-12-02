@@ -103,6 +103,31 @@ test('spatial regularization retains strong tiny details, background and protect
   assert.deepEqual(regularizeLabels(labels,9,9,['#7f7f7f','#818181'],{guideData:weakGuide,protectedMask:mask}).labels,labels);
 });
 
+test('shade cleanup can use its own family but cannot cross a frozen family constraint',()=>{
+  const palette=['#808080','#818181','#828282'],labels=new Uint8Array(49);labels[24]=1;
+  const guideData=rgba(7,7,()=>[128,128,128,255]),groups=new Uint8Array(49);groups[24]=1;
+  const options={guideData,strength:'balanced',pixelSizeMm:.4,labelConstraints:{groups,allowed:Uint32Array.of(7,6)}};
+  assert.equal(regularizeLabels(labels,7,7,palette,{guideData,strength:'balanced'}).labels[24],0);
+  assert.equal(cleanupLabels(labels,7,7,palette,{guideData,pixelSizeMm:.4}).labels[24],0);
+  assert.equal(regularizeLabels(labels,7,7,palette,options).labels[24],1);
+  assert.equal(cleanupLabels(labels,7,7,palette,options).labels[24],1);
+  const sameFamily=new Uint8Array(49).fill(2);sameFamily[24]=1;
+  assert.equal(regularizeLabels(sameFamily,7,7,palette,options).labels[24],2);
+  assert.equal(cleanupLabels(sameFamily,7,7,palette,options).labels[24],2);
+});
+
+test('family constraints retain the highest palette bit and reject corrupt group maps',()=>{
+  const palette=Array(32).fill('#808080');palette[31]='#818181';
+  const labels=new Uint8Array(49);labels[24]=31;
+  const groups=new Uint8Array(49);groups[24]=1;
+  const guideData=rgba(7,7,()=>[128,128,128,255]),labelConstraints={groups,allowed:Uint32Array.of(0xffffffff,2**31)};
+  assert.equal(regularizeLabels(labels,7,7,palette,{guideData,labelConstraints}).labels[24],31);
+  assert.equal(cleanupLabels(labels,7,7,palette,{guideData,labelConstraints,pixelSizeMm:.4}).labels[24],31);
+  assert.throws(()=>regularizeLabels(labels,7,7,palette,{guideData,labelConstraints:{groups:new Uint8Array(1),allowed:[1]}}),/constraints/);
+  assert.throws(()=>cleanupLabels(new Uint8Array(49),7,7,['#808080'],{labelConstraints:{groups:new Uint8Array(49).fill(1),allowed:[1]}}),/groups/);
+  assert.throws(()=>cleanupLabels(new Uint8Array(49),7,7,['#808080'],{labelConstraints:{groups:new Uint8Array(49),allowed:[2]}}),/invalid palette/);
+});
+
 test('additional regularization passes cannot move a boundary beyond one original sample cell',()=>{
   const labels=Uint8Array.from({length:63},(_,i)=>i%9<4?0:1),guide=rgba(9,7,()=>[128,128,128,255]);
   const result=regularizeLabels(labels,9,7,['#808080','#828282'],{guideData:guide,strength:'balanced',pixelSizeMm:.6});
