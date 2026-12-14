@@ -159,8 +159,8 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    <Topic title="Optional imports and saving your setup">
     <Parameters items={[
      ['Import STL dimensions','Below Section 05, available without spacers. An STL up to 50 MB supplies only its width, height and thickness. Review them, then choose Apply dimensions. The mesh, slots and feet are not imported; the selected board style is generated again.'],
-     ['Save settings as…','Saves the current configuration as JSON. Keep the original artwork separately; it is not embedded in this settings file.'],
-     ['Load settings','Restores a saved configuration. Upload the matching artwork separately and inspect the crop, colors and printer settings before exporting.']
+     ['Save settings as…','Saves the current configuration as JSON. Keep the original artwork separately. If the file picker is unavailable, check your downloads.'],
+     ['Load settings','Upload the matching artwork first, then load the JSON file to restore the crop, geometry and filament choices. Older projects open in Pixel Art mode.']
     ]}/>
    </Topic>
   </Step>

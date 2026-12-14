@@ -41,3 +41,18 @@ test('save-as writes settings to the chosen handle and closes it; cancellation d
   assert.equal(JSON.parse(contents).config.faceDown,false);assert.equal(JSON.parse(contents).config.backing,'#ffffff');
   assert.equal(await saveSettingsAs(defaults,{showSaveFilePicker:async()=>{throw Object.assign(new Error('Cancelled'),{name:'AbortError'});}}),'cancelled');
 });
+
+test('busy browser picker falls back to a reloadable vector project download',async()=>{
+  let blob,clicked=false;
+  const host={
+    showSaveFilePicker:async()=>{throw Error('File picker already active.');},
+    URL:{createObjectURL:value=>{blob=value;return 'blob:settings';},revokeObjectURL:()=>{}},
+    document:{createElement:()=>({click(){assert.equal(this.download,'skadis-project.json');clicked=true;}})},
+    setTimeout:fn=>fn()
+  };
+  const config={...defaults,printer:'custom',pixel:.8,artworkGeometry:'vector',textureCleanup:'balanced'};
+  assert.equal(await saveSettingsAs(config,host),'download');
+  assert.ok(clicked);
+  const project=JSON.parse(await blob.text());
+  assert.equal(project.version,1);assert.deepEqual(project.config,config);validate(project.config);
+});
