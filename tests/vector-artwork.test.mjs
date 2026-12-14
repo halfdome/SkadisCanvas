@@ -1,7 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling,reinforceInk} from '../lib/vector-artwork.mjs';
+import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling,reinforceInk,flatArtwork} from '../lib/vector-artwork.mjs';
 import {mapPreparedPixels,prepareArtworkPixels} from '../lib/artwork-colors.mjs';
+test('flat artwork recovers adjacent fills without spending spools on blended edges',()=>{
+ const w=100,h=60,data=new Uint8ClampedArray(w*h*4);
+ const a=[40,80,120,255],b=[240,160,40,255],red=[255,0,0,255];
+ for(let i=0;i<w*h;i++){
+   const x=i%w,y=Math.floor(i/w),edge=50+Math.round(Math.sin(y/6)*8);
+   data.set(x===10&&y>20&&y<30?red:x<edge?a:x===edge?[90,100,100,255]:b,4*i);
+ }
+ data.set([10,20,30,0],0);
+ const result=flatArtwork(data,w,h);
+ assert.equal(result.count,3);
+ assert.deepEqual([...result.data.slice(0,4)],[10,20,30,0]);
+ assert.deepEqual([...result.data.slice(200,204)],a);
+ assert.deepEqual([...result.data.slice(4*(25*w+10),4*(25*w+11))],red);
+ assert.equal(data[200],90);
+ for(let i=0;i<w*h;i++)data[i*4]=i%251;
+ assert.equal(flatArtwork(data,w,h),null);
+});
 test('balanced vector sampling retains a faint curved ink stroke without promoting paint grain',()=>{
  const w=40,h=24,green=[108,182,104,255],data=new Uint8ClampedArray(w*h*4);
  for(let i=0;i<w*h;i++)data.set(green,i*4);
