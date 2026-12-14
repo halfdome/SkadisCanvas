@@ -51,6 +51,9 @@ test('thin tiles fail explicitly, and metadata and STL header retain the same ID
  const thin={...base,thickness:1};assert.throws(()=>identifyParts(api,parts(thin),thin),/at least/);
  const result=identifyParts(api,parts(base),base),file=unzipSync(makeProject3mf([{parts:result.parts,mark:result.mark,name:'R01-C01',col:0,row:0}],base));
  const manifest=JSON.parse(strFromU8(file['Metadata/export-identification.json']));
+ const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+ assert.equal(manifest.provenance.appVersion,version);
+ assert.ok(strFromU8(file['3D/3dmodel.model']).includes(`<metadata name="Generator">Skadis Canvas ${version}</metadata>`));
  assert.equal(manifest.provenance.exportId,base.provenance.exportId);assert.equal(manifest.tiles[0].mark.exportId,base.provenance.exportId);
  assert.match(strFromU8(file['Metadata/service-terms.txt']),/third-party|Third-party/);
  assert.ok(new TextDecoder().decode(makeStl(result.parts[0],base.provenance).slice(0,80)).includes(base.provenance.exportId));
