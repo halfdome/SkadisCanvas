@@ -1,6 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling} from '../lib/vector-artwork.mjs';
+import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling,reinforceInk} from '../lib/vector-artwork.mjs';
+import {mapPreparedPixels,prepareArtworkPixels} from '../lib/artwork-colors.mjs';
+test('balanced vector sampling retains a faint curved ink stroke without promoting paint grain',()=>{
+ const w=40,h=24,green=[108,182,104,255],data=new Uint8ClampedArray(w*h*4);
+ for(let i=0;i<w*h;i++)data.set(green,i*4);
+ const line=[];
+ for(let x=6;x<=33;x++){
+   const i=w*Math.round(16-(x-20)**2/36)+x;
+   line.push(i);data.set([70,110+x%4*7,78,255],4*i);
+ }
+ data.set([70,110,78,255],4*(w*3+4));
+ const original=data.slice(),enhanced=reinforceInk(data,w,h);
+ assert.deepEqual(data,original);
+ assert.equal(enhanced[4*(w*3+4)],70);
+ const c={textureCleanup:'balanced',colorMethod:'preserve',pixel:.5,palette:['#6cb668','#15243b']};
+ const prepared=prepareArtworkPixels(enhanced,w,h,c);
+ const mapped=mapPreparedPixels(prepared,w,h,c);
+ const labels=consolidateVectorLabels(mapped.labels,w,h,c.palette,{pixelSizeMm:c.pixel,guideData:enhanced});
+ assert.ok(line.every(i=>labels[i]===1));
+ const regions=traceVectorRegions(labels,w,h,3);
+ assert.equal(regions.find(r=>r.slot===1).polygons.length,1);
+});
+test('flat lines, sharp color boundaries and transparent samples retain their colors',()=>{
+ const w=20,h=20,data=new Uint8ClampedArray(w*h*4);
+ for(let i=0;i<w*h;i++)data.set(i%w<5?[105,105,105,255]:i%w===10?[90,90,90,255]:i%w===14?[0,0,0,0]:[235,210,160,255],4*i);
+ assert.deepEqual(reinforceInk(data,w,h),data);
+});
 const area=regions=>regions.reduce((s,r)=>s+r.polygons.reduce((n,p)=>n+p.reduce((m,r)=>m+ringArea(r),0),0),0);
 const labels=(w,h,f)=>Uint8Array.from({length:w*h},(_,i)=>f(i%w,Math.floor(i/w)));
 test('one filled color covers the entire canvas exactly',()=>{

@@ -89,7 +89,7 @@ header nav{margin-left:auto}
 
 /* Brand lives in the controls column; the workspace uses the full height. */
 .controls{padding:0}.controls>header{height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.controls>fieldset{padding:24px}.print-guide-link{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;color:var(--muted)}
-@media(min-width:761px){main{grid-template-rows:minmax(0,1fr) minmax(320px,38%)}}
+@media(min-width:761px){main{grid-template-rows:minmax(0,1fr) clamp(180px,28vh,340px)}}
 @media(max-width:760px){.controls>header{position:static}.controls>fieldset{padding:24px}.controls .brand>div{font-size:22px}}
 
 @media(max-width:760px){.controls{display:contents}.controls>header{order:0}.controls>fieldset{order:2;background:#fff;border-top:1px solid var(--line)}.workspace>main{order:1}}
