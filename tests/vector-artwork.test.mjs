@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling} from '../lib/vector-artwork.mjs';
+const area=regions=>regions.reduce((s,r)=>s+r.polygons.reduce((n,p)=>n+p.reduce((m,r)=>m+ringArea(r),0),0),0);
+const labels=(w,h,f)=>Uint8Array.from({length:w*h},(_,i)=>f(i%w,Math.floor(i/w)));
+test('one filled color covers the entire canvas exactly',()=>{
+ const r=traceVectorRegions(new Uint8Array(12),4,3,2);assert.equal(r.length,1);assert.equal(area(r),12);assert.deepEqual(r[0].polygons[0][0],[[0,0],[4,0],[4,3],[0,3],[0,0]]);
+});
+test('diagonal has one continuous non-grid interface and no missing area',()=>{
+ const r=traceVectorRegions(labels(40,40,(x,y)=>x<y?0:1),40,40,2);assert.ok(Math.abs(area(r)-1600)<1e-7);assert.ok(r[0].polygons[0][0].some((p,i,a)=>i&&p[0]!==a[i-1][0]&&p[1]!==a[i-1][1]));assert.ok(r[0].polygons[0][0].length<35);
+});
+test('circle contours have non-integer coordinates and exact complementary fills',()=>{
+ const r=traceVectorRegions(labels(100,100,(x,y)=>(x+.5-50)**2+(y+.5-50)**2<38**2?1:0),100,100,2,{pixelSizeMm:.6});assert.ok(Math.abs(area(r)-10000)<1e-6);assert.equal(r[0].polygons[0].length,2);assert.equal(r[1].polygons.length,1);assert.ok(r[1].polygons[0][0].some(p=>p.some(v=>!Number.isInteger(v))));
+ const a=r[0].polygons[0][1],b=r[1].polygons[0][0];assert.ok(Math.abs(ringArea(a)+ringArea(b))<1e-7);
+});
+test('nested holes and diagonal contacts preserve every label and total area',()=>{
+ const w=36,h=36,a=labels(w,h,(x,y)=>x>2&&x<33&&y>2&&y<33?(x>8&&x<27&&y>8&&y<27?(x>13&&x<22&&y>13&&y<22?2:0):1):0);const r=traceVectorRegions(a,w,h,3);assert.equal(r.length,3);assert.ok(Math.abs(area(r)-w*h)<1e-6);
+ const q=traceVectorRegions(Uint8Array.from([0,1,1,0]),2,2,2);assert.equal(q[0].polygons.length,2);assert.equal(q[1].polygons.length,2);assert.equal(area(q),4);
+});
+test('small fill artifacts merge while a high contrast line and transparent background remain',()=>{
+ const w=30,h=30,palette=['#49a95e','#68b46b','#141414','#56c6f0'],a=labels(w,h,(x,y)=>x===0?4:x===15?2:x>20?3:0);a[10*w+6]=1;a[9*w+7]=1;
+ const b=consolidateVectorLabels(a,w,h,palette,{pixelSizeMm:.5,cleanup:'balanced'});assert.equal(b[10*w+6],0);assert.equal(b[9*w+7],0);for(let y=0;y<h;y++){assert.equal(b[y*w+15],2);assert.equal(b[y*w],4);assert.equal(b[y*w+25],3);}assert.equal(a[10*w+6],1);
+});
+test('random multi-color junctions maintain total area and deterministic geometry',()=>{
+ let s=1234567;const rand=()=>{s=(1664525*s+1013904223)>>>0;return s;};for(let n=0;n<25;n++){const w=18,h=20,a=labels(w,h,()=>rand()%5);const r=traceVectorRegions(a,w,h,5);assert.ok(Math.abs(area(r)-w*h)<1e-6);assert.deepEqual(r,traceVectorRegions(a,w,h,5));}
+});
+test('vector sample resolution follows user detail and bounded wall memory',()=>{
+ const small=vectorSampling({pixel:.4,width:120,height:120},120,120);assert.equal(small.step,.4);assert.equal(small.nx,300);
+ const large=vectorSampling({pixel:.4,width:200,height:200},1600,1000);assert.ok(large.nx*large.ny<1500000);assert.ok(large.step>.4);
+ const draft=vectorSampling({pixel:2,width:200,height:200},200,200);assert.equal(draft.nx,100);
+});
