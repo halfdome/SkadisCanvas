@@ -1,6 +1,13 @@
 # Vector Artwork validation gate
 
-This branch introduces shared fitted polygon contours and source-guided region cleanup. It is staged for integration verification, not a production release.
+This branch introduces shared fitted polygon contours and source-guided region cleanup. The release checks below cover software validation. Physical printing remains pending.
+
+## Integration results, 2026-12-14
+
+- The production build and all 182 automated tests passed. The Bambu Studio integration runs passed for 15 profiles each in Pixel Art and Vector Artwork, with two plates per profile and mode.
+- Browser checks covered flat PNG, SVG and painted JPEG artwork, mode switching, manual recoloring, wall and tile estimates, project save and restore, and loading a pre-vector project.
+- Compared a browser export from 1.2.0 at 2 mm with a 1.3.0 Vector Artwork download of the same 400 × 400 mm design at 0.4 mm. The latter used a 1,000 × 1,000 wall raster and nine surface filaments. Bambu Studio sliced all four H3C plates. Inspected the plate bounds and plotted the generated paths for layers 1–4, including slots, narrow details, curved color boundaries and seams. G-code checks found all nine surface tools on layers 1–3 and only the backing tool on layers 4–25. Minimum measured tower clearance was 6.446 mm.
+- The H3C slicer log reports an invalid T65535 command at the end-of-print filament retraction on both versions. Slicing completed successfully. No hardware test was run.
 
 ## Verified during development
 
@@ -17,4 +24,4 @@ This branch introduces shared fitted polygon contours and source-guided region c
 4. Download a representative vector-mode 3MF through the actual UI after the user has accepted the export terms. Open and slice it in Bambu Studio. Inspect plate layout, first colored layers, common boundaries, minimum printable features, holes, and backing. Do not treat unit tests or 2D checks as slicer validation.
 5. Test a physical tile separately; report physical validation as pending until actually printed.
 
-The full application build, integrated tests, Bambu Studio and live deployment were unavailable in the development runtime used for this change. The exact source artwork of the reported screenshot was also unavailable, so the controlled visual test is not a recreation of that design. The vector engine reconstructs sampled artwork rather than recovering the original Bézier paths; detailed paintings can still need palette or region cleanup.
+The vector engine reconstructs sampled artwork rather than recovering the original Bézier paths; detailed paintings can still need palette or region cleanup.
