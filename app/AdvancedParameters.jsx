@@ -57,7 +57,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    </Topic>
    <Topic title="Configure mounting holes and rear spacers" visual={<MountingDiagram/>}>
     <Parameters items={[
-     ['Mounting spacers','Solid picture board only: adds the same four hollow rear legs as Board with spacers. Enabling them sets a 5 mm body, requires face-down printing and disables back-label engraving.'],
+     ['Mounting spacers','Solid picture board only: adds the same four hollow rear legs as Board with spacers. Enabling them sets a 5 mm body, requires face-down printing and leaves space between the legs for a tile ID.'],
      ['Spacer height','Clearance from the back of the board to the end of each leg. Default 10 mm; adjustable from 2–40 mm. It adds to the body thickness, so a 5 mm board with 10 mm legs is about 15 mm deep overall.'],
      ['Spacer diameter','Outer diameter of each individual leg, not the mounting hole. Default 15 mm; adjustable from 10–20 mm. Changing it does not change the reference bore profile. Reset spacers restores 10 mm height and 15 mm diameter.'],
      ['Mounting holes','Solid picture board only: adds four through-holes per tile. Turn off for an unbroken picture surface. With spacers enabled, the holes follow the reference bore and align with the legs; with holes off, the hollow legs remain closed at the picture face.'],
@@ -160,7 +160,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <Parameters items={[
      ['Single-color backing / Background filament','Choose its material family, named color or custom display color just as for a surface filament. It fills the body behind the artwork and any uncovered image areas; spacer legs use it too. At full color depth the control is called Background filament because no separate backing body remains.'],
      ['Match dominant surface color','Assigns the first, dominant surface filament to the backing/background. This can avoid adding a separate spool. Check the preview because uncovered artwork areas also change.'],
-     ['Engrave tile ID on the back','Adds recessed row/column labels such as R01-C01. Available without spacers and only with enough backing depth. If the app asks for more room, increase Board thickness or reduce Colored layers. Full color depth leaves no backing for the label.']
+     ['Engrave tile ID on the back','Adds recessed row/column labels such as R01-C01. Works on all board styles, including boards with spacers. The label sits on the back panel clear of holes and feet. Reduce Colored layers if there is too little backing for the recess.']
     ]}/>
    </Topic>
    <Topic title="Export identification"><p>Every exported tile includes a small rear export code and an enclosed internal pattern, alongside identification metadata in its 3MF. These contain no name or email and are separate from the optional row/column label. Allow at least 1.6 mm body thickness at 0.2 mm layers (2.4 mm at 0.4 mm layers) and clear space between holes. Export will explain if a mark cannot fit. Inspect the sliced rear detail and internal cavities, and test the print’s strength. Identifiers can be removed; they do not prove ownership or prevent copying. See Service terms &amp; export identification below the design controls.</p></Topic>

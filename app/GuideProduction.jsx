@@ -49,7 +49,7 @@ export default function GuideProduction({config:c,advanced=false,Step,AssemblyDi
    <Step id="assemble-wall" title="Lay out the cooled tiles" visual={<AssemblyDiagram/>}>
     <p>Lay the tiles out face-up using the assembly map or tile names. <strong>R01</strong> is the top row; <strong>C01</strong> is the left column. Keep the configured <strong>{c.gap} mm</strong> gap between tiles.</p>
     <p>{hasSpacers(c)?'Rear spacers set the wall clearance. Check the mounting hardware against the actual holes and your wall before installation.':'Check the artwork alignment and mounting fit before fixing the tiles in place.'}</p>
-    {advanced&&<p>{hasSpacers(c)?'Back-label engraving is unavailable with spacers.':'Optional back-label engraving helps identify each tile’s position.'} Mounting hardware and panel connectors are not included.</p>}
+    {advanced&&<p>To make assembly easier, choose <strong>Engrave tile ID on the back</strong> in Section 05 before exporting. Mounting hardware and panel connectors are not included.</p>}
    </Step>
   </section>
  </>;
