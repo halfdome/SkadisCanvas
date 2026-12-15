@@ -1,3 +1,4 @@
+import {cleanupHint} from '../lib/artwork-guidance.mjs';
 import ParameterHelp from './ParameterHelp.jsx';
 
 function MainColorPriorities({config:c}){
@@ -5,13 +6,13 @@ function MainColorPriorities({config:c}){
  if(!colors.length)return null;
  return <details className="main-color-priorities">
   <summary>Main colors <span>{colors.length} detected</span></summary>
-  <p className="hint">Main areas of color get priority before extra shades. Review each source color and its filament match.</p>
+  <p className="hint">Left is the original color. Right is its filament. For a missing color, try more surface colors or a wider filament range.</p>
   <ol aria-label="Main artwork colors">{colors.map((color,i)=>{
    const hasSlot=Number.isInteger(color.slot)&&color.slot>=0&&color.slot<c.palette.length;
    const output=hasSlot?c.palette[color.slot]:null,filament=hasSlot?c.filaments?.[color.slot]:null;
    const share=Number.isFinite(color.fraction)?(color.fraction>0&&color.fraction<.01?'<1':String(Math.max(0,Math.min(100,Math.round(color.fraction*100))))):null;
    const edited=output&&typeof color.matchedColor==='string'&&output.toLowerCase()!==color.matchedColor.toLowerCase();
-   const status=edited?'Manually changed':color.status==='covered'?(color.matchQuality?.approximate?'Prioritized · approximate':'Prioritized'):color.status==='budget-limited'?'Needs more color slots':'No close match in range';
+   const status=edited?'Manually changed':color.status==='covered'?(color.matchQuality?.approximate?'Approximate match':'Matched'):color.status==='budget-limited'?'Increase surface colors':'No close match in range';
    return <li key={color.id??i}>
     <div className="main-color-swatches" aria-label={`Source ${color.sourceColor}${output?`, filament ${output}`:''}`}>
      <i style={{background:color.sourceColor}} title={`Source ${color.sourceColor}`}/><span aria-hidden="true">→</span>
@@ -31,19 +32,19 @@ export default function ColorMappingControls({config:c,onChange,needsMatch}){
     <option value="preserve">Preserve artwork</option><option value="classic">Classic matching</option>
    </select>
   </label>
+  <p className="hint">{preserved?'Matches the main colors in your crop first, then adds extra shades if there’s room.':'Matches colors from the whole image separately. Choose Preserve artwork to focus on the crop and reduce speckles.'}</p>
   {preserved&&<>
-   <p className="hint">Prioritize the main colors in the visible artwork, then use remaining slots for extra shades.</p>
    {!needsMatch&&<MainColorPriorities config={c}/>}
    <label className="select-label">Texture cleanup<ParameterHelp label="Texture cleanup"/>
     <select aria-label="Texture cleanup" value={c.textureCleanup??'off'} onChange={e=>onChange({textureCleanup:e.target.value})}>
      <option value="off">Off · keep texture</option><option value="light">Light</option><option value="balanced">Balanced</option>
     </select>
    </label>
-   <p className="hint">Smooth similar paint shades while retaining strong edges. Check eyes, lettering and small details at the chosen surface detail.</p>
+   <p className="hint">{cleanupHint(c)}</p>
    {!!c.lockedColors?.length&&<p className="hint">{c.lockedColors.length} {c.lockedColors.length===1?'color is':'colors are'} kept when rematching. Uncheck a color to free its slot.</p>}
-   {needsMatch&&<p className="color-match-notice" role="status">The crop or print detail changed. Choose Match image colors to update the filament selection.</p>}
+   {needsMatch&&<p className="color-match-notice" role="status">Your picture settings changed. Choose Match image colors to refresh the palette.</p>}
    {!needsMatch&&c.colorDiagnostics?.warnings?.length>0&&<div className="color-match-notice" role="status">{c.colorDiagnostics.warnings.map((warning,i)=><p key={i}>{warning}</p>)}</div>}
   </>}
-  <p className="hint">Filament swatches approximate screen color. Review a printed sample before making the whole design.</p>
+
  </div>;
 }

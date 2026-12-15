@@ -14,7 +14,7 @@ const hints={
   'Adjust artwork':'Drag the whole-canvas preview to position the image and scroll to zoom, or use Scale to adjust its crop.',
   'Done adjusting':'Finish positioning the artwork and return to tile selection.',
   'Reset crop':'Restore the image to its centered, full-canvas crop at 100% scale.',
-  'Match image colors':'Replace the current surface assignments with the nearest filament swatches in the selected range.',
+  'Match image colors':'Find filament colors again using your current settings. This replaces manual choices unless you selected Keep when rematching.',
   'Use source colors as custom filaments':'Use the image’s extracted colors directly, replacing named filament matches with custom filaments. Undo restores your previous assignments.',
   'Undo custom filaments':'Restore the surface colors and named filament assignments from before using source colors.',
   'Match dominant surface color':'Use the first surface filament for the backing and keep it linked to automatic color matching.',
