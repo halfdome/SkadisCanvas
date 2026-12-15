@@ -15,6 +15,13 @@ const histogram=data=>{
   return [...values].sort((a,b)=>a[0].localeCompare(b[0]));
 };
 
+test('a curved black and white vector boundary consumes only two source priorities',()=>{
+  const data=raster(768,768,(x,y)=>x<300+Math.sin(y/150)*125?'#000000':'#ffffff');
+  const result=optimizeFilamentPalette(data,768,768,catalog(['#000000','#ffffff','#888888']),2,{vector:true});
+  assert.deepEqual(result.diagnostics.mainColors.map(c=>c.sourceColor).sort(),['#000000','#ffffff']);
+  assert.deepEqual(result.diagnostics.warnings,[]);
+});
+
 test('equal color histograms prioritize a coherent patch over isolated texture',()=>{
   const scattered=new Set();
   for(let y=1;y<32;y+=3)for(let x=1;x<32;x+=3){if(x<=10&&y<=10)continue;if(scattered.size<100)scattered.add(y*32+x);}
