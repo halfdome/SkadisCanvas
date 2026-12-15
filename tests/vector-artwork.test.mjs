@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling,reinforceInk,flatArtwork} from '../lib/vector-artwork.mjs';
+import {consolidateVectorLabels,traceVectorRegions,ringArea,vectorSampling,reinforceInk,flatArtwork,indexedArtwork} from '../lib/vector-artwork.mjs';
 import {mapPreparedPixels,prepareArtworkPixels} from '../lib/artwork-colors.mjs';
 test('flat artwork recovers adjacent fills without spending spools on blended edges',()=>{
  const w=100,h=60,data=new Uint8ClampedArray(w*h*4);
@@ -46,6 +46,31 @@ test('flat lines, sharp color boundaries and transparent samples retain their co
 });
 const area=regions=>regions.reduce((s,r)=>s+r.polygons.reduce((n,p)=>n+p.reduce((m,r)=>m+ringArea(r),0),0),0);
 const labels=(w,h,f)=>Uint8Array.from({length:w*h},(_,i)=>f(i%w,Math.floor(i/w)));
+test('a flat color boundary votes for paint on either side, without introducing a third color',()=>{
+ const a=[0,0,0,255],b=[255,255,255,255],c=[100,120,140,255];
+ const rgba=Uint8ClampedArray.from([
+   a,b,b, a,a,a,
+   a,b,b, b,c,b,
+   a,a,a, c,c,b
+ ].flat());
+ assert.deepEqual([...indexedArtwork(rgba,2,1,3)],[...a,...c]);
+ const textured=Uint8ClampedArray.from(Array.from({length:33},(_,i)=>[i,10,20,255]).flat());
+ assert.equal(indexedArtwork(textured,33,1),null);
+});
+test('a convex arc stays smooth at both fine and draft spacing, including the closed contour seam',()=>{
+ const w=280,r=117,c=w/2;
+ const mask=labels(w,w,(x,y)=>Math.hypot(x+.5-c,y+.5-c)<r?1:0);
+ for(const pixelSizeMm of [.4,.8,2]){
+   const circle=traceVectorRegions(mask,w,w,2,{pixelSizeMm})[1].polygons[0][0].slice(0,-1);
+   let totalTurn=0;
+   for(let i=0;i<circle.length;i++){
+     const [a,b]=circle[(i+circle.length-1)%circle.length],[x,y]=circle[i],[u,v]=circle[(i+1)%circle.length];
+     assert.ok(Math.abs(Math.hypot(x-c,y-c)-r)<.75);
+     totalTurn+=Math.abs(Math.atan2((x-a)*(v-y)-(y-b)*(u-x),(x-a)*(u-x)+(y-b)*(v-y)));
+   }
+   assert.ok(totalTurn<2*Math.PI+.1,`excess direction reversals at ${pixelSizeMm} mm`);
+ }
+});
 test('one filled color covers the entire canvas exactly',()=>{
  const r=traceVectorRegions(new Uint8Array(12),4,3,2);assert.equal(r.length,1);assert.equal(area(r),12);assert.deepEqual(r[0].polygons[0][0],[[0,0],[4,0],[4,3],[0,3],[0,0]]);
 });
@@ -68,6 +93,8 @@ test('random multi-color junctions maintain total area and deterministic geometr
  let s=1234567;const rand=()=>{s=(1664525*s+1013904223)>>>0;return s;};for(let n=0;n<25;n++){const w=18,h=20,a=labels(w,h,()=>rand()%5);const r=traceVectorRegions(a,w,h,5);assert.ok(Math.abs(area(r)-w*h)<1e-6);assert.deepEqual(r,traceVectorRegions(a,w,h,5));}
 });
 test('vector sample resolution follows user detail and bounded wall memory',()=>{
+ const wall=vectorSampling({pixel:.4,width:200,height:200},400,400);
+ assert.deepEqual(wall,{nx:1000,ny:1000,step:.4});
  const small=vectorSampling({pixel:.4,width:120,height:120},120,120);assert.equal(small.step,.4);assert.equal(small.nx,300);
  const large=vectorSampling({pixel:.4,width:200,height:200},1600,1000);assert.ok(large.nx*large.ny<1500000);assert.ok(large.step>.4);
  const draft=vectorSampling({pixel:2,width:200,height:200},200,200);assert.equal(draft.nx,100);
