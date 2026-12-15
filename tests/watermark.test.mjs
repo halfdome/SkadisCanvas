@@ -44,7 +44,7 @@ test('rear and enclosed IDs preserve front geometry in both orientations and ful
 });
 test('IDs avoid picture mounting holes, existing row labels and spacer feet',()=>{
  const c={...base,boardDesign:'solid-picture-board',mountHoles:true,mountHoleDiameter:4.5,mountHoleInset:10,backLabel:true};inspect(c,parts(c));
- const bytes=readFileSync(new URL('../public/designs/spacer-reference.bin',import.meta.url));const ref=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)),spacerConfig={...base,boardDesign:'board-with-spacers',spacerHeight:10,spacerDiameter:15},solid=spacerSolid(api,ref,spacerConfig);
+ const bytes=readFileSync(new URL('../public/designs/spacer-reference.bin',import.meta.url));const ref=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)),spacerConfig={...base,boardDesign:'board-with-spacers',backLabel:true,spacerHeight:10,spacerDiameter:15},solid=spacerSolid(api,ref,spacerConfig);
  try{inspect(spacerConfig,spacerTileParts(api,solid,spacerConfig,new Uint8Array([0,1,2,3]),2,2));}finally{solid.delete();ref.delete();}
 });
 test('thin tiles fail explicitly, and metadata and STL header retain the same ID',()=>{

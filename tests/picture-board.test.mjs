@@ -48,7 +48,7 @@ test('picture spacers reuse four hollow reference legs without introducing hook 
  const bytes=readFileSync(new URL('../public/designs/spacer-reference.bin',import.meta.url));
  const reference=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
  for(const [width,height,spacerHeight,spacerDiameter] of [[120,80,10,15],[200,200.0800018310547,2,10],[280,160,20,20]])for(const mountHoles of [false,true]){
-  const c={...choosePictureSpacers({...base,faceDown:false,backLabel:true},true),width,height,spacerHeight,spacerDiameter,mountHoles};
+  const c={...choosePictureSpacers({...base,faceDown:false,backLabel:false},true),width,height,spacerHeight,spacerDiameter,mountHoles};
   validate(c);assert.ok(hasSpacers(c));assert.equal(c.faceDown,true);assert.equal(c.backLabel,false);assert.equal(c.thickness,5);
   const board=spacerSolid(api,reference,c);assert.equal(board.status(),'NoError');
   assert.equal(board.decompose().length,1);assert.ok(Math.abs(board.boundingBox().max[2]-(5+spacerHeight))<.01);

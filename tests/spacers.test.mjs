@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import Module from 'manifold-3d';
 import {defaults,validate} from '../lib/geometry.mjs';
 import {chooseBoardDesign,SPACER_BOARD,boardDepth} from '../lib/board-designs.mjs';
-import {referenceSolid,spacerSolid,spacerTileParts} from '../lib/spacer-geometry.mjs';
+import {choosePictureSpacers,PICTURE_BOARD} from '../lib/board-designs.mjs';
+import {referenceSolid,spacerSolid,spacerTileParts,spacerBackingMesh} from '../lib/spacer-geometry.mjs';
 const api=await Module();api.setup();
 const bytes=readFileSync(new URL('../public/designs/spacer-reference.bin',import.meta.url));
 const reference=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
@@ -51,7 +52,7 @@ test('artwork parts and backing partition the spacer solid without overlap',()=>
   solids.forEach(s=>s.delete());
 });
 test('spacer selection rejects unsupported edits and checks the full build height',()=>{
-  for(const patch of [{spacerHeight:0},{spacerDiameter:25},{width:40},{faceDown:false},{backLabel:true}])assert.throws(()=>validate({...c,...patch}));
+  for(const patch of [{spacerHeight:0},{spacerDiameter:25},{width:40},{faceDown:false}])assert.throws(()=>validate({...c,...patch}));
   assert.throws(()=>validate({...c,printer:'custom',bedHeight:10}),/allowance/);
 });
 
@@ -95,4 +96,34 @@ test('switching board styles retains selected dimensions',()=>{
  const resized=chooseBoardDesign({...defaults,width:280,height:180},SPACER_BOARD);
  assert.equal(resized.width,280);assert.equal(resized.height,180);
  const flat=chooseBoardDesign(resized,'full-flat-board');assert.equal(flat.width,280);assert.equal(flat.height,180);
+});
+
+test('engraving survives spacer selection and removes only the intended rear ID for each tile',()=>{
+ const selected=chooseBoardDesign({...defaults,backLabel:true},SPACER_BOARD);
+ const picture=choosePictureSpacers(chooseBoardDesign(selected,PICTURE_BOARD),true);
+ for(const board of [selected,picture,{...picture,mountHoles:true,width:80,height:100,spacerDiameter:20},c]){
+  if(board!==c)assert.equal(board.backLabel,true);
+  const cfg={...board,cols:3,rows:2,backLabel:true};
+  const source=spacerSolid(api,reference,cfg);
+  // Compare like-for-like Float32 meshes to avoid rounding slivers on the bevels.
+  const raw=solidFromPart(spacerBackingMesh(api,source,{...cfg,backLabel:false},2,1));
+  const original=solidFromPart(spacerTileParts(api,source,{...cfg,backLabel:false},new Uint8Array([0]),1,1)[0]);
+  const make=(col,row)=>solidFromPart(spacerTileParts(api,source,cfg,new Uint8Array([0]),1,1,undefined,col,row)[0]);
+  const first=make(0,0),other=make(2,1);
+  const blank=solidFromPart(spacerBackingMesh(api,source,cfg,2,1));
+  const removed=original.subtract(other),blankRemoved=raw.subtract(blank);
+  const changed=first.subtract(other),mismatch=removed.subtract(blankRemoved);
+  try{
+   assert.equal(other.status(),'NoError');
+   assert.ok(changed.volume()>.1,'different coordinates must produce different IDs');
+   assert.ok(removed.volume()>10&&removed.volume()<30);
+   assert.ok(Math.abs(removed.boundingBox().min[2]-4.6)<.001,JSON.stringify(removed.boundingBox()));
+   // The unresized reference mesh has a rear skin at 4.998 mm.
+   const rear=board===c?4.998:5;
+   assert.ok(Math.abs(removed.boundingBox().max[2]-rear)<.001);
+   assert.ok(Math.abs(removed.boundingBox().min[0]-(cfg.width/2-10.86))<.001);
+   assert.ok(mismatch.volume()<.001&&Math.abs(removed.volume()-blankRemoved.volume())<.001);
+   assert.throws(()=>validate({...cfg,colorLayers:25}),/room for the back label/);
+  }finally{[raw,mismatch,changed,removed,blankRemoved,first,other,blank,original,source].forEach(s=>s.delete());}
+ }
 });
