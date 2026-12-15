@@ -1,7 +1,7 @@
 import BoardStylePreview from './BoardStylePreview.jsx';
 import PrintCrossSection from './PrintCrossSection.jsx';
 import SurfaceDetailExample from './SurfaceDetailExample.jsx';
-import {PlateSpaceDiagram,WallDimensionsDiagram,MountingDiagram,SlotDiagram,SeamComparison,CropComparison,OrientationDiagram} from './GuideDiagrams.jsx';
+import {CleanupExample,PlateSpaceDiagram,WallDimensionsDiagram,MountingDiagram,SlotDiagram,SeamComparison,CropComparison,OrientationDiagram} from './GuideDiagrams.jsx';
 import {layerPlan} from '../lib/layers.mjs';
 
 function Parameters({items}){return <dl className="guide-parameters">{items.map(([name,description])=><div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>;}
@@ -101,15 +101,20 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    </Topic>
   </Step>
   <Step number={4} title="Color palette">
-   <Topic title="Choose available filaments, then reduce the image palette" visual={<ColorDiagram config={c}/> }>
+   <Topic title="Choose the spools for your picture" visual={<ColorDiagram config={c}/>}>
     <Parameters items={[
-     ['Filament range','First choose the group you actually plan to use, such as PLA Basic + Matte or PETG Basic + HF. All PLA / All PETG searches the families supported by the selected printer; it does not mean those spools are loaded or on hand.'],
-     ['Color matching','Preserve artwork selects real filament colors together, giving supported hue families and neutral ink/paper priority. Vector Artwork analyzes the visible crop and can use fewer spools than the budget when it detects flat fills. It ignores blends along their edges. Pixel Art uses the chosen sampling detail. Classic matching retains the original source extraction and independent swatch matching, including for older saved designs.'],
-     ['Number of surface colors','Surface filament budget from 1–32 in Preserve artwork. Extra slots are used when they improve the image. Classic matching extracts source colors and several may share a filament. More colors can retain distinctions but require more spools and color changes. This is not the printer’s spool capacity.'],
-     ['Texture cleanup','Light gently smooths similar paint shades and reduces noisy color switches. Balanced does more cleanup. Off retains the sampled texture. Strong edges receive protection, but the app does not recognize faces or text: inspect eyes, outlines, lettering and pale accents. Preview and export use the same processed regions across tile seams.'],
-     ['Match image colors','Rebuilds the palette after a crop, resolution or color-budget change. Preserve artwork reports when a color family cannot be adequately represented. Changing the range, color count or cleanup also rematches and can replace manual choices unless kept.']
+     ['Filament range','Choose the group you have available. All Bambu PLA and All Bambu PETG include several compatible families. Check that you own each suggested spool.'],
+     ['Number of surface colors','With Preserve artwork, this is a limit of 1–32 colors. A simple drawing may need fewer. A different backing takes an extra spool. With Classic matching, the number counts image colors and several may share a spool.'],
+     ['Color matching','Preserve artwork looks at the visible crop and picks the main colors before extra shades. For example, it can keep a red accent before adding a second blue. Classic matching picks a spool for each color from the full image separately. Use it to reproduce an older palette. Switching to Classic clears kept colors.'],
+     ['Main colors','Open this list under Preserve artwork to see which colors got a match. If a color is missing, increase Number of surface colors. If the closest spool looks dull, try a wider Filament range or choose a swatch yourself.']
     ]}/>
-    <p>The backing can add another filament beyond the surface colors. Check the final material list against your printer and feeder setup before exporting.</p>
+   </Topic>
+   <Topic title="Clean up stray dots without losing small details" visual={<CleanupExample/>}>
+    <Parameters items={[
+     ['Texture cleanup','Start with Balanced for solid fills and scanned drawings. It can strengthen pen strokes. Choose Light for subtle shading, or Off to preserve intentional texture. Compare eyes and lettering in Original and Filament preview.'],
+     ['Match image colors','Refresh the palette after cropping or switching geometry. In Pixel Art, also refresh after changing Surface detail. Vector Artwork picks colors from the crop independently of detail.'],
+     ['Automatic matching','Changing the range, color count, matching method or cleanup runs matching again. To retain a spool in Preserve artwork, select Keep when rematching first.']
+    ]}/>
    </Topic>
    <Topic title="Review every source → filament assignment">
     <Parameters items={[
@@ -132,7 +137,6 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    </Topic>
   </Step>
   <Step number={5} title="Print layers">
-   <Topic title="Export identification"><p>Every exported tile includes a small rear export code and an enclosed internal pattern, alongside identification metadata in its 3MF. These contain no name or email and are separate from the optional row/column label. Allow at least 1.6 mm body thickness at 0.2 mm layers (2.4 mm at 0.4 mm layers) and clear space between holes. Export will explain if a mark cannot fit. Inspect the sliced rear detail and internal cavities, and test the print’s strength. Identifiers can be removed; they do not prove ownership or prevent copying. See Service terms &amp; export identification below the design controls.</p></Topic>
    <Topic title="Set the printing direction and color depth" visual={<OrientationDiagram/>}>
     <Parameters items={[
      ['Print orientation','Face-down prints the picture against the build plate first. Face-up prints the backing first and the artwork last. Spacers require face-down so the legs build upward. Export applies the orientation; do not mirror or flip the project again.'],
@@ -140,6 +144,15 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
      ['Colored layers','Artwork depth is Colored layers × Layer height, capped at the board thickness. Default 3 × 0.2 mm = 0.6 mm. Increasing it replaces backing depth with artwork colors. The maximum fills the entire board body with artwork colors.'],
      ['Face-up thickness','When a separate backing remains, Board thickness must be an exact multiple of Layer height so the artwork starts at a layer boundary. For example, 5 mm ÷ 0.2 mm = 25 layers.']
     ]}/>
+   </Topic>
+   <Topic title="Choose how the edges print" visual={<SurfaceDetailExample config={c}/>}>
+    <Parameters items={[
+     ['Artwork geometry','Vector Artwork traces the edges between colors before dividing the picture into tiles. Choose it for logos, lettering and curves. A PNG or JPG works too. Pixel Art prints each square with a flat edge. Older saved projects can open in that mode.'],
+     ['Surface detail','A smaller value reads finer marks across the face of the tile. Layer height controls thickness. Changing it will not smooth stair steps in the picture.']
+    ]}/>
+    <div className="guide-comparison-table"><table><caption>Example: a 200 × 200 mm tile</caption><thead><tr><th>Surface detail</th><th>Sample grid</th><th>Typical use</th></tr></thead><tbody>{[[4,'50 × 50','Fast composition check'],[2,'100 × 100','Quick draft'],[1,'200 × 200','Intermediate detail'],[0.8,'250 × 250','Finer artwork'],[0.4,'500 × 500','Small features; highest workload']].map(([mm,grid,use])=><tr key={mm}><th>{mm} mm / pixel</th><td>{grid}</td><td>{use}</td></tr>)}</tbody></table></div>
+    <p>Switching to Vector Artwork sets the target to 0.4 mm / pixel. Large tiles or walls may need wider spacing. Check the note under Surface detail for the value in use. Pixel Art allows 160,000 squares per tile, so switching back can also increase the value.</p>
+    <p className="guide-checkpoint"><strong>Check one curved edge.</strong> Compare Original with Filament preview. Export the tile and zoom in on the colored layers in your slicer. If a stroke still disappears, enlarge the artwork or thicken the stroke in the source.</p>
    </Topic>
    <Topic title="Review the current cross-section" visual={validLayers?<PrintCrossSection config={c} colors={colors}/>:undefined}>
     {validLayers?<div className="guide-formula"><strong>Current body: {c.thickness} mm</strong><br/>Artwork: {layers.depth.toFixed(2)} mm · Backing: {Math.max(0,layers.backing).toFixed(2)} mm<br/>{layers.full?'Artwork colors fill the body thickness.':`${c.colorLayers} artwork layers at ${c.layerHeight} mm per layer.`}</div>:<p>Correct the layer settings to see a valid artwork/backing depth.</p>}
@@ -150,12 +163,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
      ['Engrave tile ID on the back','Adds recessed row/column labels such as R01-C01. Available without spacers and only with enough backing depth. If the app asks for more room, increase Board thickness or reduce Colored layers. Full color depth leaves no backing for the label.']
     ]}/>
    </Topic>
-   <Topic title="Balance Surface detail with export size" visual={<SurfaceDetailExample/>}>
-    <p>Artwork geometry selects shared, fitted contours (Vector Artwork) or the original square-cell geometry (Pixel Art). Surface detail is the target horizontal sample spacing, not Layer height or contour precision. Smaller samples preserve finer outlines but increase processing. For scanned drawings, try Balanced texture cleanup to strengthen fine pen strokes. Switch to Light if thin features look too dark. They cannot restore missing source detail or guarantee every feature is printable.</p>
-    <div className="guide-comparison-table"><table><caption>Example: a 200 × 200 mm tile</caption><thead><tr><th>Surface detail</th><th>Sample grid</th><th>Typical use</th></tr></thead><tbody>{[[4,'50 × 50','Fast composition check'],[2,'100 × 100','Quick draft'],[1,'200 × 200','Intermediate detail'],[0.8,'250 × 250','Finer artwork'],[0.4,'500 × 500','Small features; highest workload']].map(([mm,grid,use])=><tr key={mm}><th>{mm} mm / pixel</th><td>{grid}</td><td>{use}</td></tr>)}</tbody></table></div>
-    <p>A 200 × 200 mm tile at 0.4 mm uses 250,000 samples. Vector Artwork fits four such tiles at full detail. Larger projects may use wider spacing, shown in Section 05. Pixel Art allows 160,000 cells per tile, so switching to it can increase the spacing.</p>
-    <p className="guide-checkpoint"><strong>Refine one tile first:</strong> select Vector Artwork and inspect the 0.4 mm setting in the selected-tile preview and sliced layers. If export reports excessive detail, increase mm/pixel or reduce tile size/count.</p>
-   </Topic>
+   <Topic title="Export identification"><p>Every exported tile includes a small rear export code and an enclosed internal pattern, alongside identification metadata in its 3MF. These contain no name or email and are separate from the optional row/column label. Allow at least 1.6 mm body thickness at 0.2 mm layers (2.4 mm at 0.4 mm layers) and clear space between holes. Export will explain if a mark cannot fit. Inspect the sliced rear detail and internal cavities, and test the print’s strength. Identifiers can be removed; they do not prove ownership or prevent copying. See Service terms &amp; export identification below the design controls.</p></Topic>
    <Topic title="Optional imports and saving your setup">
     <Parameters items={[
      ['Import STL dimensions','Below Section 05, available without spacers. An STL up to 50 MB supplies only its width, height and thickness. Review them, then choose Apply dimensions. The mesh, slots and feet are not imported; the selected board style is generated again.'],

@@ -68,3 +68,19 @@ export function CropComparison(){const id=useId();return <figure><svg viewBox="0
 export function OrientationDiagram(){return <figure><svg viewBox="0 0 320 180" role="img" aria-label="Face-down prints the colored artwork first against the plate. Face-up prints the backing first and artwork last.">
  {[true,false].map((down,i)=><g key={i} transform={`translate(0 ${i*90})`}><text x="12" y="18" fontSize="13" fontWeight="600">{down?'Face-down · color first':'Face-up · color last'}</text><rect x="16" y="29" width="230" height="39" rx="3" fill="#e0e5da" stroke="#839b89"/><rect x="17" y={down?57:30} width="228" height="10" fill="#e6a041"/><path d="M8 73H254" stroke="#7f8979" strokeWidth="3"/><text x="263" y="77" fontSize="10">Plate</text></g>)}
  </svg><figcaption>Orange = artwork layers. Export already applies the orientation.</figcaption></figure>;}
+
+export function CleanupExample(){
+ return <figure>
+  <svg viewBox="0 0 264 126" role="img" aria-label="Illustration of texture cleanup reducing scattered dots around the same dark line.">
+   {[false,true].map(clean=><g key={String(clean)} transform={`translate(${clean?138:0} 0)`}>
+    <rect width="126" height="98" rx="6" fill="#f0e5cf"/>
+    <path d="M0 75 Q65 -16 126 45 V92 Q126 98 120 98 H6 Q0 98 0 92Z" fill="#e6a041"/>
+    <path d="M0 75 Q65 -16 126 45" fill="none" stroke="#304f4a" strokeWidth="6"/>
+    {!clean&&[[14,18],[78,7],[20,40],[44,20],[103,16],[33,12],[47,67],[105,79],[65,44],[112,60],[32,85],[50,53],[83,73],[77,58],[25,70]].map(([x,y])=>
+      <circle key={x} cx={x} cy={y} fill={y<42?'#d9c8aa':'#c4843a'} r="2.5"/>)}
+    <text x="63" y="118" fontSize="13" fontWeight="600" fill="#304f4a" textAnchor="middle">{clean?'Balanced':'Off'}</text>
+   </g>)}
+  </svg>
+  <figcaption>Texture cleanup reduces scattered dots. For smoother edges, use Artwork geometry in Section 05.</figcaption>
+ </figure>;
+}

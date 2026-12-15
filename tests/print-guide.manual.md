@@ -7,14 +7,14 @@ Run against the local preview and the published site. Use Safari for the reporte
 3. Select **Restore print guide**. The original floating size and position return. Repeat the cycle to check that it remains reversible.
 4. Expand, resize the browser, then restore. The restored guide stays within the viewport and its close/expand controls remain reachable.
 5. At 390 × 844, expand the guide and select **05 Print layers**. The section scrolls into view without horizontal overflow. Restore and close the guide.
-6. Check Section 05’s enlarged comparison: both samples show the same centered 16 mm circle in a 20 × 20 mm area, with equal size and clear margins on all sides. Only the cell size changes: the 2 mm/pixel circle has coarser edge steps than the 0.4 mm/pixel circle. Both must remain recognizable as circles, without clipping or extra shapes. The diagram and caption must remain readable at mobile width.
+6. Check Section 05’s enlarged comparison: both samples show the same centered 16 mm circle in a 20 × 20 mm area, with equal size and clear margins on all sides. Vector Artwork shows a smooth edge. Pixel Art shows a stair-stepped edge. Both must remain recognizable as circles, without clipping or extra shapes. The diagram and caption must remain readable at mobile width.
 7. Reopen the guide, then close with Escape. Confirm the canvas controls remain usable.
 
 Validation for the expand-control fix: reproduced the original failure and exercised expand/restore in native Safari; checked position restoration, mobile bounds, section navigation, and close in the in-app browser. Recheck the published build before release.
 
 ## Simple / Advanced guide
 
-1. Open Print guide from the main canvas. Simple is selected; Configure contains Sections 01–05 with the essential choices, followed by Test, Print and Assemble. Detailed tower settings and the surface-detail comparison are absent.
+1. Open Print guide from the main canvas. Simple is selected; Configure contains Sections 01–05 with the essential choices, followed by Test, Print and Assemble. The circle comparison is visible in Section 05. Detailed tower settings and the sample grid table are absent.
 2. Choose Advanced. Confirm the full section navigation, detailed instructions and same-circle visual are available. Navigate to Section 05, then choose Simple using the fixed mode switch. The shorter guide returns at the top.
 3. Record printer, tile dimensions and filament assignments before switching modes; confirm all remain unchanged afterward. These controls change guidance only.
 4. Close while Advanced is selected, then reopen. Simple must be the default again. Repeat the switch using keyboard activation.
@@ -37,7 +37,7 @@ The production checklist was checked against the generated 3MF settings and Bamb
 3. Check the annotated diagrams: tower versus edge reserve; rows/columns/gap; all three board styles; spacer outer diameter versus mounting-hole diameter/inset; capsule width/height/pitch; top/down seam examples; the same image under Fill/Fit; face-down/face-up; and the same-circle detail comparison.
 4. Set 3 columns, 2 rows, 180 × 160 mm tiles and 2 mm gaps. The guide must show 544 × 322 mm. Enable solid-picture mounting spacers and choose four 0.2 mm colored layers: current cross-section must show 0.80 mm artwork, 4.20 mm backing and 15 mm overall depth with the default legs. Restore the starting controls afterward.
 5. At maximum colored layers, verify full-depth terminology and zero backing depth. With invalid layer settings, show the correction prompt rather than misleading arithmetic.
-6. Check the detail table against grid arithmetic: a 200 mm tile at 2 mm/pixel is 100 × 100; at 0.4 it is 500 × 500 and exceeds the 160,000-cell per-tile limit. Explain workload as sample cells, not promised print-time/file-size multipliers.
+6. Check the detail table against grid arithmetic: a 200 mm tile at 2 mm/pixel is 100 × 100; at 0.4 it is 500 × 500 and exceeds the 160,000-cell per-tile limit in Pixel Art. Vector Artwork permits that density on a 2 × 2 wall. Explain workload as sample cells, not promised print-time/file-size multipliers.
 7. Test, Print and Assemble remain separate and reachable in Advanced. The export-location illustrations still identify the actual Export tile and Download All controls.
 
 
@@ -48,3 +48,10 @@ The production checklist was checked against the generated 3MF settings and Bamb
 3. In both guide modes, check **Download All** in the text and toolbar illustration. Simple explains loading/retry; Advanced explains cached profiles and export identifiers.
 4. Cancel first-export terms; no file should download. Reopen: agreement is still unchecked and the download action disabled. Accept for a local sample and export; review terms from the controls afterward. A new session requires acceptance again.
 5. Verify all wall tiles appear once, at most 36 plates per 3MF. Metadata, rear code and internal code must share the export ID. Open the browser download in Bambu Studio, inspect first colored layers and identification details. Print a physical sample separately before making claims about strength or forensic readability.
+
+## Artwork choices and contextual guidance
+
+1. Start with the 8 × 5 wall at 200 mm per tile and 0.4 mm Vector Artwork. Both Section 05 and Simple → 05 Print layers should state 1.05 mm spacing. Switch to 2 × 2 and confirm both show fine detail instead.
+2. Upload a colorful illustration. In Section 04, compare the Main colors pairs with the preview and guide. Switch cleanup between Balanced, Light and Off. Verify each hint changes, and that the cleanup control disappears with Classic matching.
+3. Select Pixel Art. Confirm the stepped-circle example, spacing description and guide selection all change. Return to Vector Artwork and check the smooth circle, 0.4 mm target and rematch guidance when the palette is stale.
+4. Use the Simple shortcuts for missing colors and smoother outlines. Verify the Advanced cleanup diagram shows the same curve in both examples. Expand, restore and close the guide, checking that the chosen mode and artwork remain unchanged.

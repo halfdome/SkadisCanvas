@@ -1,3 +1,30 @@
-// Same 20 mm square; contrast legacy square cells with smooth vector geometry.
-function PixelCircle(){const size=2,count=10,cell=12;return <g shapeRendering="crispEdges">{Array.from({length:count},(_,row)=>{const filled=Array.from({length:count},(_,col)=>col).filter(col=>((col+.5)*size-10)**2+((row+.5)*size-10)**2<8**2);return filled.length?<rect key={row} x={filled[0]*cell} y={row*cell} width={filled.length*cell} height={cell} fill="#304f4a"/>:null;})}</g>;}
-export default function SurfaceDetailExample(){return <figure className="surface-detail-example"><strong>Artwork geometry, up close</strong><svg viewBox="0 0 280 174" role="img" aria-label="The same circle: square-cell Pixel Art compared to smooth continuous Vector Artwork."><g transform="translate(8 28)"><text x="60" y="-10" textAnchor="middle" fontSize="13" fontWeight="600" fill="#263a35">Pixel Art</text><rect width="120" height="120" fill="#f0e5cf"/><PixelCircle/><rect width="120" height="120" fill="none" stroke="#a4b2a2"/></g><g transform="translate(152 28)"><text x="60" y="-10" textAnchor="middle" fontSize="13" fontWeight="600" fill="#263a35">Vector Artwork</text><rect width="120" height="120" fill="#f0e5cf"/><circle cx="60" cy="60" r="48" fill="#304f4a"/><rect width="120" height="120" fill="none" stroke="#a4b2a2"/></g></svg><figcaption>Illustrative comparison. Vector geometry uses shared fitted polygon contours; actual shape fidelity depends on source and sampling.</figcaption></figure>;}
+import {vectorEnabled} from '../lib/vector-artwork.mjs';
+import {detailHint} from '../lib/artwork-guidance.mjs';
+
+// One source circle. The pixel version fills cells whose centers fall inside it.
+function Circle({vector}){
+ return <svg viewBox="0 0 20 20" aria-hidden="true">
+  <rect width="20" height="20" rx="2" fill="#f0e5cf"/>
+  <g fill="#304f4a">{vector?<circle cx="10" cy="10" r="8"/>:
+    Array.from({length:10},(_,row)=>Array.from({length:10},(_,col)=>
+      (col*2-9)**2+(row*2-9)**2<64?<rect key={row*10+col} x={col*2} y={row*2} width="2" height="2" shapeRendering="crispEdges"/>:null))}</g>
+ </svg>;
+}
+
+export function GeometryHint({config:c}){
+ const vector=vectorEnabled(c);
+ return <div className="geometry-hint" id="geometry-hint">
+  <Circle vector={vector}/>
+  <span>{vector?'Traces color edges for smoother curves in the 3MF, even from a PNG or JPG.':'Keeps square edges for pixel art. For smoother curves in the 3MF, choose Vector Artwork.'}</span>
+ </div>;
+}
+
+export default function SurfaceDetailExample({config:c}){
+ const vector=vectorEnabled(c);
+ return <figure className="surface-detail-example">
+  <div className="geometry-pair">{[true,false].map(smooth=>
+   <div key={String(smooth)}><Circle vector={smooth}/><strong>{smooth?'Vector Artwork':'Pixel Art'}</strong></div>
+  )}</div>
+  <figcaption>Same circle, two edge styles. <strong>Selected · {vector?'Vector Artwork':'Pixel Art'}</strong> {detailHint(c)}</figcaption>
+ </figure>;
+}
