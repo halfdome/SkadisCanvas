@@ -59,7 +59,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    <Topic title="Print and open knockout covers" visual={<KnockoutPreview/>}>
     <p>Turn on <strong>Knockout covers</strong> under any Board style. On a pegboard, only the hook slots get covers. Board with spacers uses straight 5 × 15 mm slot openings at the front so the tabs can attach. On Solid picture board, turn on Mounting holes to cover the four corner holes. The rest of the tile stays solid.</p>
     <p>Full flat board uses an inset pattern. A slot needs 0.8 mm of board around it, so positions too close to a tile edge are skipped. Use a multiple of the pitch for the tile dimensions and zero tile gap for a regular pattern.</p>
-    <p>Set <strong>Colored layers</strong> to 1, 2 or 3. At 0.20 mm per layer the covers are 0.40, 0.60 or 0.80 mm thick, including a full layer of your backing filament across the color boundaries. The board keeps its own thickness.</p>
+    <p>Set <strong>Knockout pattern layers</strong> in Section 02 to 1, 2 or 3. The default is 2. At 0.20 mm per layer the covers are 0.40, 0.60 or 0.80 mm thick, including a full layer of your backing filament across the color boundaries. The board keeps its own thickness.</p>
     <p>Print face-down. In the slicer, check the first layer for eight 0.50 mm tabs per cover (four for mounting holes smaller than 3.5 mm) and the next layer for a clear 0.30 mm gap all around. Use Arachne walls, 0.50 mm initial line width and concentric top and bottom surfaces. Print one tile first.</p>
     <p>Let the tile cool. Support the area around the opening. Press with a blunt hex key from the artwork side. For tapered picture-board mounting holes, push from the back through the spacer instead. Clear any remaining tabs before fitting hardware.</p>
    </Topic>
@@ -150,7 +150,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <Parameters items={[
      ['Print orientation','Face-down prints the picture against the build plate first. Face-up prints the backing first and the artwork last. Spacers and knockouts require face-down printing. Export applies the orientation; do not mirror or flip the project again.'],
      ['Layer height','Vertical thickness of one printed layer, from 0.08–0.4 mm; default 0.2 mm. Both the first layer and later layers must match this value in the slicer. Choose a value supported by your nozzle/material profile. Smaller layers require more layers for the same height.'],
-     ['Colored layers','Artwork depth is Colored layers × Layer height, capped at the board thickness. Default 3 × 0.2 mm = 0.6 mm. Increasing it replaces backing depth with artwork colors. Knockout covers allow 1–3 colored layers and reserve one backing layer. Turn covers off to use color throughout.'],
+     ['Colored layers','Artwork depth is Colored layers × Layer height, capped at the board thickness. Default 3 × 0.2 mm = 0.6 mm. Increasing it replaces backing depth with artwork colors. Knockout pattern layers in Section 02 control only the covers. Each gets one extra layer of the backing filament.'],
      ['Face-up thickness','When a separate backing remains, Board thickness must be an exact multiple of Layer height so the artwork starts at a layer boundary. For example, 5 mm ÷ 0.2 mm = 25 layers.']
     ]}/>
    </Topic>

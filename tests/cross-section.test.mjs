@@ -21,13 +21,15 @@ test('the wall diagram uses the full project palette and the actual layer counts
 });
 
 test('the cover follows the shared setting on pegboards and eligible picture boards',()=>{
-  for(const colorLayers of [1,2,3])for(const boardDesign of [defaults.boardDesign,SPACER_BOARD,PICTURE_BOARD]){
-    const c=chooseKnockout({...defaults,colorLayers,boardDesign,mountHoles:true},true);
+  for(const knockoutLayers of [1,2,3])for(const colorLayers of [1,2,3,5])for(const boardDesign of [defaults.boardDesign,SPACER_BOARD,PICTURE_BOARD]){
+    const c=chooseKnockout({...defaults,knockoutLayers,colorLayers,boardDesign,mountHoles:true},true);
     const plan=crossSection(c);
     assert.equal(plan.covered,true);
     assert.equal(plan.opening,boardDesign===PICTURE_BOARD?'hole':'slot');
     assert.equal(plan.liner,plan.step);
     assert.equal(plan.rows,colorLayers);
+    assert.equal(plan.cover.rows,knockoutLayers);
+    assert.equal(plan.cover.thickness,(knockoutLayers+1)*c.layerHeight);
     assert.equal(plan.backRows+plan.rows,25);
     assert.equal(crossSection(chooseKnockout(c,false)).liner,0);
   }
@@ -35,5 +37,5 @@ test('the cover follows the shared setting on pegboards and eligible picture boa
   assert.equal(crossSection(picture).opening,null);
   assert.equal(crossSection(picture).covered,false);
   assert.equal(crossSection({...picture,mountHoles:true}).mount,true);
-  assert.equal(crossSection({...defaults,knockout:true,colorLayers:4}),null);
+  assert.equal(crossSection({...defaults,knockout:true,knockoutLayers:4}),null);
 });
