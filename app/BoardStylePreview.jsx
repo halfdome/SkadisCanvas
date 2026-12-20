@@ -1,16 +1,44 @@
-import {hasSpacers,isPictureBoard} from '../lib/board-designs.mjs';
+import {useEffect,useMemo,useRef} from 'react';
+import {boardExample,drawBoard,turnAngle} from '../lib/board-illustration.mjs';
 import AnimatedExample from './AnimatedExample.jsx';
 
+function TurningBoard({model,playing,alt}){
+  const canvas=useRef(null);
+  useEffect(()=>{
+    const element=canvas.current,ctx=element.getContext('2d');
+    const still=turnAngle(!playing&&model.spacers?3600:0);
+    drawBoard(ctx,model,still);
+    if(!playing)return;
+    let frame,started,last=still;
+    function tick(now){
+      started??=now;
+      const angle=turnAngle(now-started);
+      if(angle!==last){drawBoard(ctx,model,angle);last=angle;}
+      frame=requestAnimationFrame(tick);
+    }
+    const visibility=new IntersectionObserver(([entry])=>{
+      cancelAnimationFrame(frame);
+      if(entry.isIntersecting)frame=requestAnimationFrame(tick);
+    });
+    visibility.observe(element);
+    return ()=>{visibility.disconnect();cancelAnimationFrame(frame);};
+  },[model,playing]);
+  return <canvas ref={canvas} role="img" aria-label={alt} width={720} height={456}/>;
+}
+
 export default function BoardStylePreview({config:c}) {
-  const picture=isPictureBoard(c),spacers=hasSpacers(c);
-  const style=picture
-    ?(spacers?(c.mountHoles?'picture-mounts':'picture-feet'):(c.mountHoles?'picture-holes':'picture'))
-    :(spacers?'spacer':'flat');
-  const face=picture?'Solid picture board'+(c.mountHoles?' with four mounting holes':' without holes'):'Slotted pegboard';
+  const {boardDesign,cornerRadius,mountSpacers,mountHoles}=c;
+  const model=useMemo(()=>boardExample({boardDesign,cornerRadius,mountSpacers,mountHoles}),
+    [boardDesign,cornerRadius,mountSpacers,mountHoles]);
+  const {picture,spacers,radius}=model;
+  const face=picture?'Solid picture board'+(mountHoles?' with four mounting holes':' without holes'):'Slotted pegboard';
+  const corners=radius===null?'Check corner radius':radius?radius+' mm corner radius':'Square corners';
+  const alt=face+(spacers?'. Four rear spacers. ':'. Flat back. ')+corners+'.';
   return <figure className="board-style-preview">
-    <AnimatedExample asset={'board-'+style} name="board style" width={480} height={304}
-      alt={face+(spacers?'. Four rear spacers.':'. Flat back.')}/>
-    <figcaption>{spacers?<>Four rear spacers · <strong>{c.spacerHeight} mm</strong> high · <strong>Ø{c.spacerDiameter} mm</strong> per leg</>:picture?`Solid picture tile · ${c.mountHoles?'four mounting holes':'no holes'} · no spacers`:'Flat back · no spacers'}</figcaption>
+    <AnimatedExample name="board style">
+      {playing=><TurningBoard model={model} playing={playing} alt={alt}/>}
+    </AnimatedExample>
+    <figcaption><strong>{corners}</strong> · {spacers?<>Four rear spacers · {c.spacerHeight} mm high · Ø{c.spacerDiameter} mm per leg</>:picture?(mountHoles?'Four mounting holes':'No holes'):'Flat back · no spacers'}</figcaption>
   </figure>;
 }
 

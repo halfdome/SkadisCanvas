@@ -203,7 +203,7 @@ header nav{margin-left:auto}
 .surface-detail-example figcaption strong{display:block;font-size:13px;margin:10px 0 3px;color:var(--green)}
 
 .animated-example{position:relative;max-width:260px;margin:0 auto 4px}
-.animated-example img{display:block;width:100%;height:auto;border-radius:6px}
+.animated-example img,.animated-example canvas{display:block;width:100%;height:auto;border-radius:6px}
 .animated-example button{opacity:0;pointer-events:none;position:absolute;bottom:4px;right:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #ccd7ce;color:var(--green);background:#fff}
 .animated-example:hover button,.animated-example button:focus-visible{opacity:1;pointer-events:auto}
 .animated-example button:hover{background:#e4eee4}
