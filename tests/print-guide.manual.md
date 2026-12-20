@@ -58,6 +58,8 @@ The production checklist was checked against the generated 3MF settings and Bamb
 
 ## Knockout illustration
 
-1. In Section 02, choose **Knockout board**. All slots should be covered at the start. A hex key pushes one cover through the board, then withdraws. The mural and selected tile should retain all covers throughout the animation.
-2. Use **Stop knockout animation**. Check that every cover is back and that the illustration stays still. Activate **Play knockout animation** by keyboard. Repeat in **Print guide → Advanced → Choose Board style**.
+1. In Section 02, choose Full flat board or Board with spacers and enable **Knockout covers**. All slots should be covered at the start. A hex key pushes one cover through the board, then withdraws. The mural and selected tile should retain all covers throughout the animation.
+2. Use **Stop knockout animation**. Check that every cover is back and that the illustration stays still. Activate **Play knockout animation** by keyboard. Repeat in **Print guide → Advanced → Print and open knockout covers**.
 3. With reduced motion enabled, confirm the board starts fully covered and motion starts only on request.
+4. Switch to Solid picture board. With Mounting holes off, check that the tile is solid and Knockout covers is unavailable. Enable mounting holes and covers. Only the four corners should have circular gaps. Enable spacers and verify that the opening instructions now say to press from the back.
+5. Switch back to Board with spacers. Check that the four mounting holes stay open and only the hook slots have covers. Disable covers and confirm the original style and spacer settings remain.

@@ -1,10 +1,9 @@
 import {useEffect,useState} from 'react';
 import Play from 'lucide-react/icons/play';
 import Square from 'lucide-react/icons/square';
-import {isKnockout,hasSpacers,isPictureBoard} from '../lib/board-designs.mjs';
+import {hasSpacers,isPictureBoard} from '../lib/board-designs.mjs';
 
 export default function BoardStylePreview({config:c}) {
-  if(isKnockout(c))return <KnockoutPreview/>;
   const picture=isPictureBoard(c),spacers=hasSpacers(c),height=Math.max(8,Math.min(48,(Number(c.spacerHeight)||10)*2));
   const radius=Math.max(5,Math.min(14,(Number(c.spacerDiameter)||15)*.65));
   const project=([x,y])=>[110+.85*x-.5*y,65+.24*x+.39*y];
@@ -29,7 +28,7 @@ export default function BoardStylePreview({config:c}) {
   </figure>;
 }
 
-function KnockoutPreview(){
+export function KnockoutPreview(){
   const [playing,setPlaying]=useState(false);
   useEffect(()=>{
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');

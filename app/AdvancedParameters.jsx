@@ -1,4 +1,4 @@
-import BoardStylePreview from './BoardStylePreview.jsx';
+import BoardStylePreview,{KnockoutPreview} from './BoardStylePreview.jsx';
 import PrintCrossSection from './PrintCrossSection.jsx';
 import SurfaceDetailExample from './SurfaceDetailExample.jsx';
 import {CleanupExample,PlateSpaceDiagram,WallDimensionsDiagram,MountingDiagram,SlotDiagram,SeamComparison,CropComparison,OrientationDiagram} from './GuideDiagrams.jsx';
@@ -52,14 +52,15 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    </Topic>
    <Topic title="Choose Board style">
     <div className="guide-style-cards">
-     {[['full-flat-board','Full flat board','Hook slots and a flat back. Adjust the slot pattern, body thickness and seam alignment.'],['knockout-board','Knockout board','Every slot prints covered. Use a hex key to push out just the covers you need.'],['board-with-spacers','Board with spacers','Hook slots plus four rear legs. Preserves the reference outline and hole profiles while allowing a different tile size.'],['solid-picture-board','Solid picture board','No hook slots. Use it for tiled artwork; mounting holes and mounting spacers are independently optional.']].map(([id,name,description])=><figure key={id}><h5>{name}</h5><BoardStylePreview config={{...c,boardDesign:id,mountSpacers:false,mountHoles:false,spacerHeight:10,spacerDiameter:15}}/><figcaption>{description}</figcaption></figure>)}
+     {[['full-flat-board','Full flat board','Hook slots and a flat back. Adjust the slot pattern, body thickness and seam alignment.'],['board-with-spacers','Board with spacers','Hook slots and four open mounting holes. Adjust the tile size and rear legs.'],['solid-picture-board','Solid picture board','No hook slots. Use it for tiled artwork; mounting holes and mounting spacers are independently optional.']].map(([id,name,description])=><figure key={id}><h5>{name}</h5><BoardStylePreview config={{...c,boardDesign:id,knockout:false,mountSpacers:false,mountHoles:false,spacerHeight:10,spacerDiameter:15}}/><figcaption>{description}</figcaption></figure>)}
     </div>
    </Topic>
-   <Topic title="Print and open knockout slots">
-    <p>Use <strong>Knockout board</strong> for a flat pegboard with removable covers. The staggered pattern starts inset. A slot needs 0.8 mm of board around it, so positions too close to a tile edge are skipped. Use a multiple of the pitch for the tile dimensions and zero tile gap for a regular pattern.</p>
+   <Topic title="Print and open knockout covers" visual={<KnockoutPreview/>}>
+    <p>Turn on <strong>Knockout covers</strong> under any Board style. On a pegboard, only the hook slots get covers. Board with spacers uses straight 5 × 15 mm slot openings at the front so the tabs can attach. On Solid picture board, turn on Mounting holes to cover the four corner holes. The rest of the tile stays solid.</p>
+    <p>Full flat board uses an inset pattern. A slot needs 0.8 mm of board around it, so positions too close to a tile edge are skipped. Use a multiple of the pitch for the tile dimensions and zero tile gap for a regular pattern.</p>
     <p>Set <strong>Colored layers</strong> to 1, 2 or 3. At 0.20 mm per layer the covers are 0.40, 0.60 or 0.80 mm thick, including a full layer of your backing filament across the color boundaries. The board keeps its own thickness.</p>
-    <p>Print face-down. In the slicer, check the first layer for eight 0.50 mm tabs per slot and the next layer for a clear 0.30 mm gap all around. Use Arachne walls, 0.50 mm initial line width and concentric top and bottom surfaces. Print one tile first.</p>
-    <p>Let the tile cool. Support it close to the slot with space underneath. Press the center from the artwork side with a blunt hex key. Clear any remaining tabs before fitting a hook.</p>
+    <p>Print face-down. In the slicer, check the first layer for eight 0.50 mm tabs per cover (four for mounting holes smaller than 3.5 mm) and the next layer for a clear 0.30 mm gap all around. Use Arachne walls, 0.50 mm initial line width and concentric top and bottom surfaces. Print one tile first.</p>
+    <p>Let the tile cool. Support the area around the opening. Press with a blunt hex key from the artwork side. For tapered picture-board mounting holes, push from the back through the spacer instead. Clear any remaining tabs before fitting hardware.</p>
    </Topic>
    <Topic title="Configure mounting holes and rear spacers" visual={<MountingDiagram/>}>
     <Parameters items={[
@@ -75,7 +76,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <Parameters items={[
      ['Shared edge slots','Uses one wall-wide pattern. Neighboring tiles can contribute half of a slot at their shared edge. Tile dimensions that are multiples of Pattern pitch give regular shared edges; inspect the result when adding a gap.'],
      ['Inset slots','Shifts the pattern inward. This is not a guarantee that every slot stays clear of every seam: tile size, pitch and gap still affect where slots land.'],
-     ['Knockout board','Hole pattern adjusts size and pitch. Seam alignment is fixed to inset so each cover stays on one tile.'],
+     ['Knockout covers','Hole pattern adjusts size and pitch. Seam alignment is fixed to inset so each cover stays on one tile.'],
      ['Other board styles','Spacer boards retain their reference pattern and solid picture boards have no hook slots. Their controls do not include Seam alignment or Hole pattern.']
     ]}/>
    </Topic>
@@ -148,7 +149,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <Parameters items={[
      ['Print orientation','Face-down prints the picture against the build plate first. Face-up prints the backing first and the artwork last. Spacers and knockouts require face-down printing. Export applies the orientation; do not mirror or flip the project again.'],
      ['Layer height','Vertical thickness of one printed layer, from 0.08–0.4 mm; default 0.2 mm. Both the first layer and later layers must match this value in the slicer. Choose a value supported by your nozzle/material profile. Smaller layers require more layers for the same height.'],
-     ['Colored layers','Artwork depth is Colored layers × Layer height, capped at the board thickness. Default 3 × 0.2 mm = 0.6 mm. Increasing it replaces backing depth with artwork colors. Knockout boards allow 1–3 colored layers and reserve a backing layer. Other styles can use color throughout.'],
+     ['Colored layers','Artwork depth is Colored layers × Layer height, capped at the board thickness. Default 3 × 0.2 mm = 0.6 mm. Increasing it replaces backing depth with artwork colors. Knockout covers allow 1–3 colored layers and reserve one backing layer. Turn covers off to use color throughout.'],
      ['Face-up thickness','When a separate backing remains, Board thickness must be an exact multiple of Layer height so the artwork starts at a layer boundary. For example, 5 mm ÷ 0.2 mm = 25 layers.']
     ]}/>
    </Topic>
