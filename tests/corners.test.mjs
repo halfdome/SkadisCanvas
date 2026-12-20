@@ -5,7 +5,7 @@ import Module from 'manifold-3d';
 import {strFromU8,unzipSync} from 'fflate';
 import {defaults,validate,validatePreview,boardShape,slots,tileParts,makeProject3mf} from '../lib/geometry.mjs';
 import {tileOutline,edgeClearance} from '../lib/corners.mjs';
-import {SPACER_BOARD,PICTURE_BOARD,FLAT_BOARD,chooseBoardDesign,restoreBoardOptions} from '../lib/board-designs.mjs';
+import {SPACER_BOARD,PICTURE_BOARD,FLAT_BOARD,chooseBoardDesign,choosePictureSpacers,restoreBoardOptions} from '../lib/board-designs.mjs';
 import {solidFromMesh} from '../lib/watermark.mjs';
 import {solidExtruder} from '../lib/solid-extrusion.mjs';
 import {knockoutTileParts} from '../lib/knockout-geometry.mjs';
@@ -19,16 +19,28 @@ const bytes=readFileSync(new URL('../public/designs/spacer-reference.bin',import
 const reference=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
 test.after(()=>reference.delete());
 
-test('new styles start at 1 mm, share edits and preserve old project outlines',()=>{
+test('new boards use the original spacer radius except for picture boards and preserve old outlines',()=>{
   for(const style of [FLAT_BOARD,PICTURE_BOARD,SPACER_BOARD]){
-    assert.equal(chooseBoardDesign(base,style).cornerRadius,1);
-    assert.equal(chooseBoardDesign({...base,cornerRadius:4.5},style).cornerRadius,4.5);
+    assert.equal(chooseBoardDesign(base,style).cornerRadius,style===PICTURE_BOARD?1:10);
     assert.equal(restoreBoardOptions({boardDesign:style}).cornerRadius,style===SPACER_BOARD?10:0);
     assert.equal(restoreBoardOptions({boardDesign:style,cornerRadius:0}).cornerRadius,0);
   }
   assert.equal(restoreBoardOptions({boardDesign:PICTURE_BOARD,mountSpacers:true}).cornerRadius,10);
   assert.notEqual(usageConfigKey(base),usageConfigKey({...base,cornerRadius:2}));
   for(const cornerRadius of [-1,10.01,'',NaN,Infinity])assert.throws(()=>validatePreview({...base,cornerRadius}),/corner radius/);
+});
+
+test('style switches remember independent radii through saving, including zero and picture mounting spacers',()=>{
+  const picture=choosePictureSpacers(chooseBoardDesign({...base,cornerRadius:0},PICTURE_BOARD),true);
+  assert.equal(picture.cornerRadius,1);
+  const spacer=chooseBoardDesign({...picture,cornerRadius:4.5},SPACER_BOARD);
+  assert.equal(spacer.cornerRadius,10);
+  const saved=restoreBoardOptions(JSON.parse(JSON.stringify({...spacer,cornerRadius:7})));
+  const flat=chooseBoardDesign(saved,FLAT_BOARD);
+  assert.equal(flat.cornerRadius,0);
+  const restoredPicture=chooseBoardDesign(flat,PICTURE_BOARD);
+  assert.equal(restoredPicture.cornerRadius,4.5);
+  assert.equal(chooseBoardDesign(restoredPicture,SPACER_BOARD).cornerRadius,7);
 });
 
 test('each closed tile outline has the requested tangencies, area and identical seams',()=>{
@@ -44,7 +56,7 @@ test('each closed tile outline has the requested tangencies, area and identical 
 });
 
 test('curved edges protect mounting holes and skip unsupported knockout tabs',()=>{
-  const c={...base,boardDesign:PICTURE_BOARD,mountHoles:true,mountHoleDiameter:4,mountHoleInset:4};
+  const c={...chooseBoardDesign(base,PICTURE_BOARD),mountHoles:true,mountHoleDiameter:4,mountHoleInset:4};
   validate(c);
   assert.throws(()=>validate({...c,cornerRadius:10}),/Increase the inset/);
   validate({...c,cornerRadius:10,mountHoleInset:6});

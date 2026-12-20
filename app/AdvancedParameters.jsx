@@ -46,7 +46,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
      ['Columns / Rows','Columns count across the wall; rows count down. These are tile counts, not millimeters. The wall supports up to 100 tiles in total. More tiles add seams and print jobs.'],
      ['Board width / Board height','Dimensions of one tile, in millimeters. Changing them changes every tile and the full wall size. Spacer designs can resize: the legs follow the corners while the original slot and mounting-hole profiles keep their size.'],
      ['Board thickness','Total body thickness, including artwork layers. It is adjustable from 1–20 mm without spacers; spacer styles use a fixed 5 mm body. This value excludes the rear legs.'],
-     ['Corner radius','Rounds all four corners of every tile from 0 to 10 mm. The default is 1 mm. Use 0 mm for square corners at seams. A larger radius leaves more space at tile junctions without changing the wall dimensions. If a mounting hole is too close to the curve, increase its inset or reduce the radius.'],
+     ['Corner radius','Rounds all four corners of every tile from 0 to 10 mm. Full flat board and Board with spacers default to 10 mm. Solid picture board defaults to 1 mm, even with mounting spacers. Each style remembers its own setting. Use 0 mm for square corners at seams. A larger radius leaves more space at tile junctions without changing the wall dimensions. If a mounting hole is too close to the curve, increase its inset or reduce the radius.'],
      ['Tile gap','Installed space between adjacent tiles, from 0–20 mm. The artwork spans these gaps; they are not extra strips printed on a tile. Use the intended assembly gap before positioning the image.']
     ]}/>
     <div className="guide-formula">Wall width = columns × tile width + (columns − 1) × gap<br/>Wall height = rows × tile height + (rows − 1) × gap</div>
@@ -76,7 +76,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    </Topic>
    <Topic title="Align the seams on a Full flat board" visual={<SeamComparison/>}>
     <Parameters items={[
-     ['Shared edge slots','Uses one wall-wide pattern. Neighboring tiles can contribute half of a slot at their shared edge. Tile dimensions that are multiples of Pattern pitch give regular shared edges; inspect the result when adding a gap.'],
+     ['Shared edge slots','Uses one wall-wide pattern. Neighboring tiles can contribute half of a slot at their shared edge. For regular spacing, use tile dimensions that are multiples of Pattern pitch. Rounded corners widen the opening where four tiles meet. Use 0 mm for both Corner radius and Tile gap to keep a full slot there.'],
      ['Inset slots','Shifts the pattern inward. This is not a guarantee that every slot stays clear of every seam: tile size, pitch and gap still affect where slots land.'],
      ['Knockout covers','Hole pattern adjusts size and pitch. Seam alignment is fixed to inset so each cover stays on one tile.'],
      ['Other board styles','Spacer boards retain their reference pattern and solid picture boards have no hook slots. Their controls do not include Seam alignment or Hole pattern.']

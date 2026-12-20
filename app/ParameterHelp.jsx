@@ -16,7 +16,7 @@ export const explanations={
   'Board width':'Width of one tile, in millimeters. Spacer boards move their corner legs and regenerate the slot pattern without stretching the holes.',
   'Board height':'Height of one tile, in millimeters. Spacer boards add or remove rows at the original slot spacing as the height changes.',
   'Board thickness':'Thickness of the flat board, including its colored surface. Rear spacer height is separate.',
-  'Corner radius':'Rounds all four corners of each tile. Start with 1 mm for a subtle curve or use 0 mm for square corners. Larger values leave more space where tiles meet. The maximum is 10 mm.',
+  'Corner radius':'Full flat board and Board with spacers start at 10 mm. Solid picture board starts at 1 mm. Use 0 mm for square corners. Each style remembers your choice.',
   'Tile gap':'Installed space between neighboring tiles. Artwork is placed across the whole wall, including these gaps.',
   'Spacer height':'Distance from the rear of the board to the ends of its four spacers. The reference is 10 mm; choose 2–40 mm.',
   'Spacer diameter':'Outer diameter of each corner spacer. The reference is 15 mm; choose 10–20 mm. The original mounting-hole profiles remain unchanged.',
