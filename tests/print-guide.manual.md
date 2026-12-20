@@ -59,14 +59,22 @@ The production checklist was checked against the generated 3MF settings and Bamb
 ## Knockout illustration
 
 1. In Section 02, try both Full flat board and Board with spacers. With **Knockout covers** off, verify that the explanation and animation are visible while the mural and tile show open slots. Turn covers on. The explanation and animation should stay in place and the previews should show covered slots. A hex key pushes one cover through the board, then withdraws. The mural and selected tile should retain all covers throughout the animation.
-2. Use **Stop knockout animation**. Toggle covers off and on. Check that the illustration stays still and the explanation remains visible. Activate **Play knockout animation** by keyboard. Repeat in **Print guide → Advanced → Print and open knockout covers**.
+2. Hover over the example and use **Stop knockout animation**. Toggle covers off and on. Check that the illustration stays still and the explanation remains visible. Activate **Play knockout animation** by keyboard. Repeat in **Print guide → Advanced → Print and open knockout covers**.
 3. With reduced motion enabled, confirm the board starts fully covered and motion starts only on request.
 4. Switch to Solid picture board. With Mounting holes off, check that the tile is solid and Knockout covers is unavailable. The explanation should describe the four mounting holes and how to enable them. Enable mounting holes and toggle covers off and on. The instructions should remain visible throughout. Only the four corners should have circular gaps. Enable spacers and verify that the opening instructions now say to press from the back.
 5. Switch back to Board with spacers. Check that the four mounting holes stay open and only the hook slots have covers. Disable covers and confirm the original style and spacer settings remain.
 
 ## Board and artwork animations
 
+Check each animation in the controls and guide. With the pointer outside, the image should be unobstructed. Hover over the image, including its center, and confirm that only its own button appears. Click Stop and move away. The button should disappear without restarting playback or shifting the layout. Hover again to play. Tab to the control to check keyboard focus and activate with Space. On touchscreens, tap the image twice to stop and restart without a persistent overlay.
+
 1. Change Board style through all three options and cycle mounting holes and spacers on the picture board. The example should turn from front to rear and show the selected combination. Check both the still and moving versions. Stopping one animation must leave the others running.
 2. Under Artwork geometry, watch both views zoom toward the same edge of the sun. Change the selection and verify the highlighted label and explanation change while the left and right examples stay in order. Repeat with reduced motion and in both print guide modes.
 3. With 0.20 mm layers, four filament colors and three colored layers, count three horizontal artwork rows and four columns. Check 0.60 mm of artwork and 4.40 mm of backing on a 5 mm tile. Change to one and two layers, then reverse the print orientation and verify the build plate stays below the tile.
 4. Enable Knockout covers. Check for a labeled opening, a single backing row over its artwork and tabs only in the bottom row. Check a 0.80 mm cover at three colored layers. Verify the cutaway disappears when disabled. With picture-board mounting holes and spacers enabled, the opening should align with a hollow spacer.
+
+## Cross-section of a multicolor wall
+
+1. Load the default 8 × 5 sample and select R01-C01. Confirm the single beige surface filament in the tile details. The cross-section should still show four project colors in three rows, 22 backing layers and an open slot.
+2. Enable covers at the cross-section. Confirm Section 02 is checked, the mural updates and the diagram shows a labeled knockout with a single backing layer. Select a different tile and verify the schematic palette stays the same. Switch covers off in Section 02 and check the cross-section checkbox and open slot.
+3. On Solid picture board, disable mounting holes. Verify there is no opening or duplicate knockout control beside the diagram. Enable mounting holes to see the open hole and check the covered version with and without spacers.

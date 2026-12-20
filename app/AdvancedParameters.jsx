@@ -51,7 +51,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <div className="guide-formula">Wall width = columns × tile width + (columns − 1) × gap<br/>Wall height = rows × tile height + (rows − 1) × gap</div>
    </Topic>
    <Topic title="Choose Board style">
-    <p>Each animation shows a sample tile from the front and back. Check the mural preview for your own pattern and dimensions.</p>
+    <p>Each animation shows a sample tile from the front and back. Hover over an example to reveal its playback control. On a touchscreen, tap the image to stop or play it.</p>
     <div className="guide-style-cards">
      {[['full-flat-board','Full flat board','Hook slots and a flat back. Adjust the slot pattern, body thickness and seam alignment.'],['board-with-spacers','Board with spacers','Hook slots and four open mounting holes. Adjust the tile size and rear legs.'],['solid-picture-board','Solid picture board','No hook slots. Use it for tiled artwork; mounting holes and mounting spacers are independently optional.']].map(([id,name,description])=><figure key={id}><h5>{name}</h5><BoardStylePreview config={{...c,boardDesign:id,knockout:false,mountSpacers:false,mountHoles:false,spacerHeight:10,spacerDiameter:15}}/><figcaption>{description}</figcaption></figure>)}
     </div>
@@ -165,7 +165,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
    </Topic>
    <Topic title="Review the current cross-section" visual={validLayers?<PrintCrossSection config={c} colors={colors}/>:undefined}>
     {validLayers?<div className="guide-formula"><strong>Current body: {c.thickness} mm</strong><br/>Artwork: {layers.depth.toFixed(2)} mm · Backing: {Math.max(0,layers.backing).toFixed(2)} mm<br/>{layers.full?'Artwork colors fill the body thickness.':`${c.colorLayers} artwork layers at ${c.layerHeight} mm per layer.`}</div>:<p>Correct the layer settings to see a valid artwork/backing depth.</p>}
-    <p>Each colored row shows one artwork layer. The colors across a row are the selected tile’s filaments. Thin layers are enlarged for clarity. With Knockout covers on, the arrow points to the single backing layer over the artwork. Only the first layer has tabs. Test the actual filament combination; translucent material is especially sensitive to the backing and thickness.</p>
+    <p>Each colored row shows one artwork layer across the project palette. Individual tiles may use fewer colors. The Knockout covers checkbox in Section 05 changes the same setting as Section 02. With Knockout covers on, the arrow points to the single backing layer over the artwork. Only the first layer has tabs. Test the actual filament combination; translucent material is especially sensitive to the backing and thickness.</p>
     <Parameters items={[
      ['Single-color backing / Background filament','Choose its material family, named color or custom display color just as for a surface filament. It fills the body behind the artwork and any uncovered image areas; spacer legs use it too. At full color depth the control is called Background filament because no separate backing body remains.'],
      ['Match dominant surface color','Assigns the first, dominant surface filament to the backing/background. This can avoid adding a separate spool. Check the preview because uncovered artwork areas also change.'],
