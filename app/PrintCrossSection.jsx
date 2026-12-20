@@ -1,4 +1,4 @@
-import {isKnockout,isPictureBoard,hasSpacers,boardDepth} from '../lib/board-designs.mjs';
+import {hasSpacers,boardDepth} from '../lib/board-designs.mjs';
 import {crossSection} from '../lib/cross-section.mjs';
 
 function LayerDiagram({config:c,layers}){
@@ -62,15 +62,10 @@ function LayerDiagram({config:c,layers}){
   </div>;
 }
 
-export default function PrintCrossSection({config:c,colors=null,onKnockout}) {
+export default function PrintCrossSection({config:c,colors=null}) {
   const layers=crossSection(c);
-  const {depth,backing,full,backRows,palette}=layers??{};
-  const covered=isKnockout(c);
+  const {depth,backing,full,backRows,palette,covered}=layers??{};
   return <div className="layer-panel"><span className="eyebrow">PRINT CROSS-SECTION</span>
-    {onKnockout&&(!isPictureBoard(c)||c.mountHoles)&&<label className="toggle-setting">
-      <input type="checkbox" aria-label="Knockout covers in print cross-section" checked={covered} onChange={e=>onKnockout(e.target.checked)}/>
-      Knockout covers
-    </label>}
     {layers?<>
     <LayerDiagram config={c} layers={layers}/>
     <div className="layer-labels">{!full&&<span>{backRows} backing {backRows===1?'layer':'layers'} · {backing.toFixed(2)} mm</span>}<span>{c.colorLayers} colored {c.colorLayers===1?'layer':'layers'} · {depth.toFixed(2)} mm</span></div>

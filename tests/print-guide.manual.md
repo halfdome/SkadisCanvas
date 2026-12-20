@@ -76,5 +76,5 @@ Check each animation in the controls and guide. With the pointer outside, the im
 ## Cross-section of a multicolor wall
 
 1. Load the default 8 × 5 sample and select R01-C01. Confirm the single beige surface filament in the tile details. The cross-section should still show four project colors in three rows, 22 backing layers and an open slot.
-2. Enable covers at the cross-section. Confirm Section 02 is checked, the mural updates and the diagram shows a labeled knockout with a single backing layer. Select a different tile and verify the schematic palette stays the same. Switch covers off in Section 02 and check the cross-section checkbox and open slot.
-3. On Solid picture board, disable mounting holes. Verify there is no opening or duplicate knockout control beside the diagram. Enable mounting holes to see the open hole and check the covered version with and without spacers.
+2. Check that the only Knockout covers checkbox is in Section 02 and there are no controls in the cross-section. Enable it and check that the mural, Section 05 and the Advanced guide show the covered slots with a single backing layer in each diagram. Select a different tile and verify the schematic palette stays the same. Switch covers off in Section 02 and verify both diagrams return to the open slot.
+3. On Solid picture board, disable mounting holes. Verify the diagram has no opening. Enable mounting holes to see the open hole and check the covered version with and without spacers.
