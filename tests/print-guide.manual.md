@@ -56,6 +56,13 @@ The production checklist was checked against the generated 3MF settings and Bamb
 3. Select Pixel Art. Check that Pixel Art is highlighted above the animated sunset and the spacing description and guide selection change. Return to Vector Artwork and check the smooth circle, 0.4 mm target and rematch guidance when the palette is stale.
 4. Use the Simple shortcuts for missing colors and smoother outlines. Verify the Advanced cleanup diagram shows the same curve in both examples. Expand, restore and close the guide, checking that the chosen mode and artwork remain unchanged.
 
+## Simple guide knockout covers
+
+1. With covers off, open **Print guide → Simple**. Follow the **Knockout covers** link. Check that the illustrated section follows Board dimensions, the hook-slot animation loads and the instructions mention the two-layer default and automatic backing.
+2. Enable covers in Section 02. Check for 0.60 mm at 0.20 mm per layer, then select one pattern layer and check for 0.40 mm. Changing the board’s Colored layers must leave this figure unchanged.
+3. Switch to Solid picture board with mounting spacers. Check that the guide says to enable mounting holes and push from the back through the spacer. The illustration should be labeled as a hook slot. Check that Advanced still explains the different opening types.
+4. Verify the section fits at 390 px wide and the animation controls stay hidden until hover or keyboard focus.
+
 ## Knockout illustration
 
 1. In Section 02, try both Full flat board and Board with spacers. With **Knockout covers** off, verify that the explanation and animation are visible while the mural and tile show open slots. Turn covers on. The explanation and animation should stay in place and the previews should show covered slots. A hex key pushes one cover through the board, then withdraws. The mural and selected tile should retain all covers throughout the animation.

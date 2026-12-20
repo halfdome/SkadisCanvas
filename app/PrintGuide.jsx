@@ -8,11 +8,12 @@ import Minimize2 from 'lucide-react/icons/minimize-2';
 import ActionButton from './ActionButton.jsx';
 import SurfaceDetailExample from './SurfaceDetailExample.jsx';
 import {displaySourcePalette} from '../lib/artwork-colors.mjs';
+import {KnockoutPreview} from './BoardStylePreview.jsx';
 import AdvancedParameters from './AdvancedParameters.jsx';
 import ExportTileLocation from './ExportTileLocation.jsx';
 import GuideProduction from './GuideProduction.jsx';
 import SupportLink from './SupportLink.jsx';
-import {isKnockout,knockoutTabs,knockoutSide,hasSpacers} from '../lib/board-designs.mjs';
+import {isKnockout,isPictureBoard,knockoutPlan,knockoutTabs,knockoutSide,hasSpacers} from '../lib/board-designs.mjs';
 import {isBambu} from '../lib/project3mf.mjs';
 import {layerPlan} from '../lib/layers.mjs';
 import {clampPopout} from '../lib/popout-position.mjs';
@@ -24,13 +25,19 @@ function ArtworkDiagram(){return <figure><svg viewBox="0 0 270 170" role="img" a
 function ColorDiagram({config:c}){const source=displaySourcePalette(c);return <figure className="guide-colors"><div><strong>Source</strong><span>→</span><strong>Filament</strong></div>{c.palette.slice(0,4).map((color,i)=><div key={i}><span className="guide-swatch" style={{background:source[i]??color}}/><span>→</span><span className="guide-swatch" style={{background:color}}/></div>)}<figcaption>Compare the image color on the left with the spool on the right. See all pairs in Color mapping.</figcaption></figure>;}
 function AssemblyDiagram(){return <figure><svg viewBox="0 0 270 170" role="img" aria-label="Assembly from the artwork side: R01-C01 at top left; columns increase right and rows increase down.">{[0,1].flatMap(row=>[0,1,2].map(col=><g key={`${row}-${col}`}><rect x={12+col*83} y={24+row*66} width="77" height="60" rx="4" fill={row?'#304f4a':'#e6a041'}/><text x={50+col*83} y={59+row*66} textAnchor="middle" fontSize="11" fill={row?'#fff':'#263a35'}>R0{row+1}–C0{col+1}</text></g>))}</svg><figcaption>Front view · rows ↓ · columns →</figcaption></figure>;}
 function SimpleGuide({config:c}){
- const bambu=isBambu(c);
+ const bambu=isBambu(c),cover=knockoutPlan(c);
  return <div className="guide-simple">
   <section className="guide-group" id="guide-configure" aria-labelledby="guide-configure-title">
    <h2 id="guide-configure-title">Configure</h2>
-   <p className="guide-summary">For smoother outlines, go to <a className="guide-inline-link" href="#guide-step-5">05 Print layers</a>. For missing colors or speckles, try <a className="guide-inline-link" href="#guide-step-4">04 Color palette</a>.</p>
+   <p className="guide-summary">To hide unused openings, see <a className="guide-inline-link" href="#guide-step-knockout">Knockout covers</a>. For smoother outlines, go to <a className="guide-inline-link" href="#guide-step-5">05 Print layers</a>. For missing colors or speckles, try <a className="guide-inline-link" href="#guide-step-4">04 Color palette</a>.</p>
    <Step number={1} title="Printer"><p>Choose your <strong>Printer model</strong> in Section 01. Bambu settings load when you select a printer; wait for its usable tile area to appear. If loading fails, choose <strong>Retry printer settings</strong>.</p></Step>
-   <Step number={2} title="Board dimensions"><p>In Section 02, choose a <strong>Board style</strong>, then set <strong>Columns</strong>, <strong>Rows</strong> and each tile’s <strong>Board width</strong> and <strong>Board height</strong>. Stay within the printer’s usable tile area and check the total wall size.</p><p>With <strong>Knockout covers</strong>, artwork covers the hook slots until you press them open. On pegboards, the animation below the checkbox shows how to use a hex key. On Solid picture board, enable Mounting holes first. Only those four holes get covers. Choose 1–3 <strong>Knockout pattern layers</strong> here. The default is 2, plus one solid layer of the backing color. Section 05 sets the board artwork depth separately.</p></Step>
+   <Step number={2} title="Board dimensions"><p>In Section 02, choose a <strong>Board style</strong>, then set <strong>Columns</strong>, <strong>Rows</strong> and each tile’s <strong>Board width</strong> and <strong>Board height</strong>. Stay within the printer’s usable tile area and check the total wall size.</p></Step>
+   <Step id="knockout" title="Knockout covers" visual={<KnockoutPreview example/>}>
+    <p>Keep the artwork over unused openings. Turn on <strong>Knockout covers</strong> under <strong>Board style</strong> in Section 02. {isPictureBoard(c)?<>On a solid picture board, enable <strong>Mounting holes</strong> first. Only those four holes get covers.</>:<>On a pegboard, only the hook slots get covers.</>}</p>
+    <p>Choose 1–3 <strong>Knockout pattern layers</strong> (default 2). One extra layer of the backing color holds the pattern together. <strong>Colored layers</strong> in Section 05 controls the board separately.</p>
+    {isKnockout(c)&&cover.valid&&<p className="guide-checkpoint"><strong>{cover.thickness.toFixed(2)} mm per cover</strong> · {cover.rows} pattern {cover.rows===1?'layer':'layers'} + 1 backing layer at {c.layerHeight} mm each.</p>}
+    <p>Print face-down. Once cool, support the tile around the opening. Use a blunt hex key to press out only the covers you need <strong>{knockoutSide(c)==='back'?'from the back through the spacer':'from the artwork side'}</strong>.</p>
+   </Step>
    <Step number={3} title="Artwork" visual={<ArtworkDiagram/>}><p>In Section 03, <strong>Upload an illustration</strong>. Bold shapes, a few colors and large areas of color work best. Choose <strong>Fill canvas</strong> to fill the wall or <strong>Fit artwork</strong> to keep the whole image visible.</p></Step>
    <Step number={4} title="Color palette" visual={<ColorDiagram config={c}/>}>
     <p>Choose the <strong>Filament range</strong> you own. Set <strong>Number of surface colors</strong> to how many spools you can use for the picture. Allow one more for a different backing.</p>

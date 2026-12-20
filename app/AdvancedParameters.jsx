@@ -56,7 +56,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
      {[['full-flat-board','Full flat board','Hook slots and a flat back. Adjust the slot pattern, body thickness and seam alignment.'],['board-with-spacers','Board with spacers','Hook slots and four open mounting holes. Adjust the tile size and rear legs.'],['solid-picture-board','Solid picture board','No hook slots. Use it for tiled artwork; mounting holes and mounting spacers are independently optional.']].map(([id,name,description])=><figure key={id}><h5>{name}</h5><BoardStylePreview config={{...c,boardDesign:id,knockout:false,mountSpacers:false,mountHoles:false,spacerHeight:10,spacerDiameter:15}}/><figcaption>{description}</figcaption></figure>)}
     </div>
    </Topic>
-   <Topic title="Print and open knockout covers" visual={<KnockoutPreview/>}>
+   <Topic title="Print and open knockout covers" visual={<KnockoutPreview example/>}>
     <p>Turn on <strong>Knockout covers</strong> under any Board style. On a pegboard, only the hook slots get covers. Board with spacers uses straight 5 × 15 mm slot openings at the front so the tabs can attach. On Solid picture board, turn on Mounting holes to cover the four corner holes. The rest of the tile stays solid.</p>
     <p>Full flat board uses an inset pattern. A slot needs 0.8 mm of board around it, so positions too close to a tile edge are skipped. Use a multiple of the pitch for the tile dimensions and zero tile gap for a regular pattern.</p>
     <p>Set <strong>Knockout pattern layers</strong> in Section 02 to 1, 2 or 3. The default is 2. At 0.20 mm per layer the covers are 0.40, 0.60 or 0.80 mm thick, including a full layer of your backing filament across the color boundaries. The board keeps its own thickness.</p>

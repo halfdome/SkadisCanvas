@@ -14,10 +14,10 @@ export default function BoardStylePreview({config:c}) {
   </figure>;
 }
 
-export function KnockoutPreview(){
+export function KnockoutPreview({example=false}){
   return <figure className="board-style-preview">
     <AnimatedExample asset="knockout" name="knockout" width={600} height={380}
       alt="A hex key presses one cover out from the front, leaving the other two intact."/>
-    <figcaption>0.30 mm gap · 8 tabs per cover</figcaption>
+    <figcaption>{example&&'Hook slot · '}0.30 mm gap · 8 tabs per cover</figcaption>
   </figure>;
 }
