@@ -88,7 +88,7 @@ Check each animation in the controls and guide. With the pointer outside, the im
 
 ## Corner radius
 
-1. In Section 02, confirm Full flat board and Board with spacers start at 10 mm and Solid picture board at 1 mm, including with mounting spacers. Set 0 mm, 6 mm and 10 mm. Check the enlarged corner, wall and selected tile. Width, height and tile placement must stay fixed. Set a different radius on each style. Switch back to each and toggle covers to verify its setting is retained.
+1. In Section 02, check that Corner radius and Corner detail appear together directly below the Board style selector, above the animation. Confirm Full flat board and Board with spacers start at 10 mm and Solid picture board at 1 mm, including with mounting spacers. Set 0 mm, 6 mm and 10 mm. Check the enlarged corner, wall and selected tile. Width, height and tile placement must stay fixed. Set a different radius on each style. Switch back to each and toggle covers to verify its setting is retained.
 2. With a multi-tile wall, verify curved junctions and square corners at 0 mm. Check the Simple and Advanced guides, including the selected radius in the Advanced wall diagram.
 3. Save and restore settings. Older flat tiles should open square and older spacer boards at 10 mm. Test a 4 mm mounting hole inset by 4 mm at radius 10 mm. Confirm the clearance warning and move the inset to 6 mm to export.
 4. Download a blank STL and a colored 3MF. In Bambu Studio inspect the first layer, backing, slot contours, tabs and mounting clearance at the chosen radius. Check the saved radius in the packaged print guide.

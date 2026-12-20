@@ -46,7 +46,6 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
      ['Columns / Rows','Columns count across the wall; rows count down. These are tile counts, not millimeters. The wall supports up to 100 tiles in total. More tiles add seams and print jobs.'],
      ['Board width / Board height','Dimensions of one tile, in millimeters. Changing them changes every tile and the full wall size. Spacer designs can resize: the legs follow the corners while the original slot and mounting-hole profiles keep their size.'],
      ['Board thickness','Total body thickness, including artwork layers. It is adjustable from 1–20 mm without spacers; spacer styles use a fixed 5 mm body. This value excludes the rear legs.'],
-     ['Corner radius','Rounds all four corners of every tile from 0 to 10 mm. Full flat board and Board with spacers default to 10 mm. Solid picture board defaults to 1 mm, even with mounting spacers. Each style remembers its own setting. Use 0 mm for square corners at seams. A larger radius leaves more space at tile junctions without changing the wall dimensions. If a mounting hole is too close to the curve, increase its inset or reduce the radius.'],
      ['Tile gap','Installed space between adjacent tiles, from 0–20 mm. The artwork spans these gaps; they are not extra strips printed on a tile. Use the intended assembly gap before positioning the image.']
     ]}/>
     <div className="guide-formula">Wall width = columns × tile width + (columns − 1) × gap<br/>Wall height = rows × tile height + (rows − 1) × gap</div>
@@ -56,6 +55,9 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <div className="guide-style-cards">
      {[['full-flat-board','Full flat board','Hook slots and a flat back. Adjust the slot pattern, body thickness and seam alignment.'],['board-with-spacers','Board with spacers','Hook slots and four open mounting holes. Adjust the tile size and rear legs.'],['solid-picture-board','Solid picture board','No hook slots. Use it for tiled artwork; mounting holes and mounting spacers are independently optional.']].map(([id,name,description])=><figure key={id}><h5>{name}</h5><BoardStylePreview config={{...c,boardDesign:id,knockout:false,mountSpacers:false,mountHoles:false,spacerHeight:10,spacerDiameter:15}}/><figcaption>{description}</figcaption></figure>)}
     </div>
+    <Parameters items={[
+     ['Corner radius','Set the curve directly below Board style. Full flat board and Board with spacers start at 10 mm. Solid picture board starts at 1 mm, even with mounting spacers. Each style remembers its own setting from 0 to 10 mm. Use 0 mm for square corners. Larger curves leave more space where tiles meet. If a mounting hole is too close to the curve, increase its inset or reduce the radius.']
+    ]}/>
    </Topic>
    <Topic title="Print and open knockout covers" visual={<KnockoutPreview example/>}>
     <p>Turn on <strong>Knockout covers</strong> under any Board style. On a pegboard, only the hook slots get covers. Board with spacers uses straight 5 × 15 mm slot openings at the front so the tabs can attach. On Solid picture board, turn on Mounting holes to cover the four corner holes. The rest of the tile stays solid.</p>

@@ -31,8 +31,8 @@ function SimpleGuide({config:c}){
    <h2 id="guide-configure-title">Configure</h2>
    <p className="guide-summary">To hide unused openings, see <a className="guide-inline-link" href="#guide-step-knockout">Knockout covers</a>. For smoother outlines, go to <a className="guide-inline-link" href="#guide-step-5">05 Print layers</a>. For missing colors or speckles, try <a className="guide-inline-link" href="#guide-step-4">04 Color palette</a>.</p>
    <Step number={1} title="Printer"><p>Choose your <strong>Printer model</strong> in Section 01. Bambu settings load when you select a printer; wait for its usable tile area to appear. If loading fails, choose <strong>Retry printer settings</strong>.</p></Step>
-   <Step number={2} title="Board dimensions"><p>In Section 02, choose a <strong>Board style</strong>, then set <strong>Columns</strong>, <strong>Rows</strong> and each tile’s <strong>Board width</strong> and <strong>Board height</strong>. Stay within the printer’s usable tile area and check the total wall size.</p>
-    <p><strong>Corner radius</strong> starts at 10 mm for Full flat board and Board with spacers, and 1 mm for Solid picture board. Smaller curves reduce gaps where tiles meet. Set it to 0 mm for square corners.</p>
+   <Step number={2} title="Board dimensions"><p>In Section 02, set <strong>Columns</strong>, <strong>Rows</strong> and each tile’s <strong>Board width</strong> and <strong>Board height</strong>. Stay within the printer’s usable tile area and check the total wall size.</p>
+    <p>Choose a <strong>Board style</strong>, then adjust <strong>Corner radius</strong> directly below it. Full flat board and Board with spacers start at 10 mm. Solid picture board starts at 1 mm. Use 0 mm for square corners.</p>
    </Step>
    <Step id="knockout" title="Knockout covers" visual={<KnockoutPreview example/>}>
     <p>Your artwork extends across each cover. You can open just the holes you need, leaving more of the image intact.</p>

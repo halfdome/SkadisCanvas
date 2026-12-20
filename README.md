@@ -1,8 +1,8 @@
 # Skadis Canvas
 
-Current release: **v1.5.2** (December 20, 2026).
+Current release: **v1.5.3** (December 20, 2026).
 
-**Corner radius** in Section 02 rounds the four corners of every tile, including corners along seams. Full flat board and Board with spacers start at the original spacer radius of 10 mm. Solid picture board starts at 1 mm, even with mounting spacers. Each style remembers its own radius from 0 mm (square) to 10 mm. Older projects retain their original outlines.
+**Corner radius** under **Board style** in Section 02 rounds the four corners of every tile, including corners along seams. Full flat board and Board with spacers start at the original spacer radius of 10 mm. Solid picture board starts at 1 mm, even with mounting spacers. Each style remembers its own radius from 0 mm (square) to 10 mm. Older projects retain their original outlines.
 
 **v1.4.0** added optional knockout covers across all three board styles, independent cover pattern layers, and an updated print cross-section. Covers default to two pattern layers plus one continuous layer of backing filament.
 
