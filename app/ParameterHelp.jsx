@@ -47,7 +47,7 @@ export const explanations={
   'Colored layers':'Number of layers used for the artwork. Color depth equals this number multiplied by layer height. Choose the pattern depth of knockout covers separately in Section 02. Spacer volumes use the backing filament.',
   'Artwork geometry':'Choose how color edges print. Vector Artwork follows curves in illustrations and lettering. Pixel Art builds a grid of squares, as in older projects.',
   'Surface detail':'How closely the app reads the picture across the tile. Smaller values pick up finer marks. Layer height controls thickness instead.',
-  'Engrave tile ID on the back':'Recesses the row and column into the backing, clear of slots and spacer feet. Rows start at the top and columns start at the left when facing the artwork.',
+  'Engrave tile ID on the back':'On by default. Engraves the row and column in the backing, clear of slots and spacer feet. Rows start at the top and columns start at the left when facing the artwork.',
   'Selected tile':'Choose a tile by its installed-wall position. Its close-up and download links appear here; R01/C01 is the top-left tile.',
   'Preview mode':'Filament preview shows matched filament colors; Extracted colors shows the reduced source palette; Original shows the uploaded image.',
   'Tile grid':'Shows or hides the boundaries between tiles in the wall preview.'

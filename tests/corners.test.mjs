@@ -57,7 +57,7 @@ test('curved edges protect mounting holes and skip unsupported knockout tabs',()
 for(const [style,mountSpacers] of [[FLAT_BOARD,false],[PICTURE_BOARD,false],[SPACER_BOARD,false],[PICTURE_BOARD,true]]){
   test(`${style} (picture spacers ${mountSpacers}): blank and artwork share the rounded perimeter`,()=>{
     for(const cornerRadius of [0,1,7.5,10]){
-      const c={...chooseBoardDesign(base,style),mountHoles:true,mountSpacers,spacerHeight:10,spacerDiameter:15,cornerRadius,knockout:true};
+      const c={...chooseBoardDesign(base,style),mountHoles:true,mountSpacers,backLabel:false,spacerHeight:10,spacerDiameter:15,cornerRadius,knockout:true};
       validate(c);
       const spaced=mountSpacers||style===SPACER_BOARD;
       const blank=spaced?spacerSolid(api,reference,c):solidFromMesh(api,knockoutTileParts(api,c,sample,true)[0]);

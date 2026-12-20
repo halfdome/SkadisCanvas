@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defaults,validate,dimensions,slots,boardShape,extrude,tileParts,make3mf,makeProject3mf,makeStl,inspectStl} from '../lib/geometry.mjs';
+import {chooseBoardDesign,restoreBoardOptions,FLAT_BOARD,PICTURE_BOARD,SPACER_BOARD} from '../lib/board-designs.mjs';
 import {unzipSync,strFromU8} from 'fflate';
 import {quantize,autoPalette} from '../lib/image.mjs';
 import {exportWall} from '../lib/project3mf.mjs';
@@ -11,7 +12,7 @@ const volume=m=>m.triangles.reduce((s,t)=>{const [a,b,c]=t.map(i=>m.vertices[i])
 function closed(mesh){const edges=new Map();for(const t of mesh.triangles)for(let i=0;i<3;i++){const a=t[i],b=t[(i+1)%3];const key=[Math.min(a,b),Math.max(a,b)].join(',');const v=edges.get(key)||[0,0];v[0]++;v[1]+=a<b?1:-1;edges.set(key,v);}for(const [key,[n,w]]of edges)assert.deepEqual([n,w],[2,0],`edge ${key}`);assert.ok(volume(mesh)>0,'positive volume');}
 test('default wall and staggered slot geometry',()=>{validate(defaults);assert.deepEqual(dimensions(defaults),{width:1600,height:1000});const p=slots(defaults);assert.ok(p.some(([x,y])=>x===20&&y===180));assert.ok(p.some(([x,y])=>x===40&&y===160));});
 test('whole board is closed with positive volume in both orientations',()=>{for(const faceDown of [false,true]){const c={...defaults,faceDown,cols:1,rows:1};const mesh=extrude(boardShape(c),0,c.thickness,c);closed(mesh);const expected=(c.width*c.height-slots(c).length*(5*10+Math.PI*2.5**2))*c.thickness;assert.ok(Math.abs(volume(mesh)-expected)/expected<0.001);const stl=makeStl(mesh);assert.deepEqual(inspectStl(stl.buffer).size,[200,200,5]);}});
-test('colored face and backing partition entire board volume without overlap',()=>{const c={...defaults,width:80,height:80,pixel:4,cols:1,rows:1},nx=20,ny=20,labels=Uint8Array.from({length:nx*ny},(_,i)=>Math.floor(i%nx/5));const parts=tileParts(c,labels,nx,ny);parts.forEach(closed);const whole=extrude(boardShape(c),0,c.thickness,c);assert.ok(Math.abs(parts.reduce((s,m)=>s+volume(m),0)-volume(whole))<0.01);assert.equal(Math.min(...parts[0].vertices.map(v=>v[2])),0.5999999999999996);for(const part of parts.slice(1))assert.ok(Math.max(...part.vertices.map(v=>v[2]))<0.601);});
+test('colored face and backing partition entire board volume without overlap',()=>{const c={...defaults,width:80,height:80,pixel:4,cols:1,rows:1,backLabel:false},nx=20,ny=20,labels=Uint8Array.from({length:nx*ny},(_,i)=>Math.floor(i%nx/5));const parts=tileParts(c,labels,nx,ny);parts.forEach(closed);const whole=extrude(boardShape(c),0,c.thickness,c);assert.ok(Math.abs(parts.reduce((s,m)=>s+volume(m),0)-volume(whole))<0.01);assert.equal(Math.min(...parts[0].vertices.map(v=>v[2])),0.5999999999999996);for(const part of parts.slice(1))assert.ok(Math.max(...part.vertices.map(v=>v[2]))<0.601);});
 test('face-down rotation keeps top-left artwork in correct installed position',()=>{const c={...defaults,width:40,height:40,cols:1,rows:1,faceDown:true,palette:['#000000','#ffffff']};const parts=tileParts(c,new Uint8Array([0,1,1,1]),2,2),dark=parts.find(p=>p.name.startsWith('Color 1'));assert.ok(dark.vertices.every(v=>v[0]>=20-1e-8&&v[1]>=20-1e-8&&v[2]<=0.601));});
 test('3MF package has relationships, material groups and a single component assembly',()=>{const c={...defaults,width:40,height:40,cols:1,rows:1};const parts=tileParts(c,new Uint8Array([0,1,2,3]),2,2);const zip=unzipSync(make3mf(parts,'test'));assert.ok(zip['[Content_Types].xml']);assert.ok(zip['_rels/.rels']);const xml=strFromU8(zip['3D/3dmodel.model']);assert.equal((xml.match(/<item /g)||[]).length,1);assert.equal((xml.match(/<component /g)||[]).length,parts.length);assert.ok(xml.includes('unit="millimeter"'));});
 test('reject invalid and excessively large projects',()=>{for(const change of [{cols:0},{rows:2.5},{width:NaN},{pixel:0.1},{thickness:0.2},{palette:['garbage']},{gap:-1},{cols:10,rows:10,pixel:0.4}])assert.throws(()=>validate({...defaults,...change}));});
@@ -135,12 +136,28 @@ test('selected tile export retains wall coordinates and stays at the portable or
  assert.deepEqual(JSON.parse(strFromU8(zip['Metadata/surface-project.json'])).tiles,[{name:'R07-C04',row:7,col:4}]);
 });
 
+test('new tiles get rear IDs across styles and restored settings retain their previous choice',()=>{
+  for(const style of [FLAT_BOARD,PICTURE_BOARD,SPACER_BOARD]){
+    assert.equal(chooseBoardDesign(defaults,style).backLabel,true);
+    assert.equal(chooseBoardDesign({...defaults,backLabel:false},style).backLabel,false);
+    assert.equal(restoreBoardOptions({boardDesign:style}).backLabel,false);
+    for(const backLabel of [true,false])assert.equal(restoreBoardOptions({boardDesign:style,backLabel}).backLabel,backLabel);
+  }
+  for(const backLabel of [true,false]){
+    const c={...defaults,cols:1,rows:1,width:80,height:80,backLabel};
+    const parts=tileParts(c,Uint8Array.of(0),1,1);
+    const zip=unzipSync(makeProject3mf([{name:'R01-C01',col:0,row:0,parts}],c));
+    assert.equal(strFromU8(zip['Metadata/print-guide.txt']).includes('Tile IDs are engraved'),backLabel);
+    assert.equal(JSON.parse(strFromU8(zip['Metadata/surface-project.json'])).config.backLabel,backLabel);
+  }
+});
+
 test('engraving is a watertight recess on the back and preserves the artwork',()=>{
   for(const faceDown of [true,false]){
     const c={...defaults,cols:2,rows:2,width:80,height:80,faceDown};
     const labels=new Uint8Array([0,1,2,3]);
-    const original=tileParts(c,labels,2,2,1,1);
-    const engraved=tileParts({...c,backLabel:true},labels,2,2,1,1);
+    const original=tileParts({...c,backLabel:false},labels,2,2,1,1);
+    const engraved=tileParts(c,labels,2,2,1,1);
     closed(engraved[0]);
     assert.deepEqual(engraved.slice(1),original.slice(1));
     const missing=volume(original[0])-volume(engraved[0]);
@@ -177,7 +194,7 @@ test('PETG and ASA export their real presets and open printers exclude enclosure
 
 test('all layers can use the artwork palette without creating a zero-height backing',()=>{
   for(const faceDown of [true,false])for(const thickness of [5,5.1]){
-    const c={...defaults,width:80,height:80,cols:1,rows:1,thickness,faceDown,colorLayers:Math.ceil(thickness/.2)};
+    const c={...defaults,width:80,height:80,cols:1,rows:1,thickness,faceDown,backLabel:false,colorLayers:Math.ceil(thickness/.2)};
     const parts=tileParts(c,new Uint8Array([0,1,2,3]),2,2);
     assert.equal(parts.length,4);
     assert.ok(!parts.some(p=>p.name.startsWith('Backing')));

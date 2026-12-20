@@ -23,7 +23,8 @@ const studio=process.env.BAMBU_STUDIO||'/Applications/BambuStudio.app/Contents/M
 const root=path.resolve(process.env.BAMBU_VALIDATION_ROOT||'outputs/validation');mkdirSync(root,{recursive:true});
 for(const printer of Object.keys(profiles).filter(key=>!process.argv[2]||process.argv.slice(2).includes(key))){
  const c={...defaults,printer,cols:2,rows:1,width:80,height:80,filaments:defaults.palette.map(()=>({family:'Bambu PLA Basic',colorName:'Custom color'})),backingFilament:{family:'Bambu PLA Basic',colorName:'Custom color'}};
- c.backLabel=true;c.provenance=createProvenance(new Date().toISOString());
+ if(!c.backLabel)throw Error('Expected tile IDs to be enabled by default.');
+ c.provenance=createProvenance(new Date().toISOString());
  if(process.env.SURFACE_COLORS){c.palette=['#111111','#cc3333','#33aa55','#3366cc','#ddaa22','#aa44aa','#44aaaa','#bbaa88'].slice(0,Number(process.env.SURFACE_COLORS));c.filaments=c.palette.map(()=>({family:'Bambu PLA Basic',colorName:'Custom color'}));}
  if(process.env.TEST_LAYER_HEIGHT)c.layerHeight=Number(process.env.TEST_LAYER_HEIGHT);
  if(process.env.PRIME_TOWER_STYLE)c.primeTowerStyle=process.env.PRIME_TOWER_STYLE;

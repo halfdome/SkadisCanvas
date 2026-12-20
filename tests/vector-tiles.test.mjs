@@ -13,7 +13,7 @@ test('vector tiles clip one wall partition across a seam and retain full coverag
  const edges=(set,x)=>set.map(g=>[g.slot,[...new Set(g.polygons.flat(1).flatMap(ring=>ring.filter(p=>p[0]===x).map(p=>p[1].toFixed(7))))].sort()]);assert.deepEqual(edges(a,40),edges(b,0));
 });
 test('vector geometry supplies the colored extrusion with no extra backing volume',()=>{
- const c={...defaults,artworkGeometry:'vector',printer:'custom',cols:1,rows:1,width:80,height:80,pixel:1,palette:['#000000','#ffffff'],colorLayers:3,faceDown:false},nx=80,ny=80;
+ const c={...defaults,artworkGeometry:'vector',printer:'custom',cols:1,rows:1,width:80,height:80,pixel:1,palette:['#000000','#ffffff'],colorLayers:3,faceDown:false,backLabel:false},nx=80,ny=80;
  const labels=Uint8Array.from({length:nx*ny},(_,i)=>(i%nx-40)**2+(Math.floor(i/nx)-40)**2<25**2?0:1),r=traceVectorRegions(labels,nx,ny,3),regions=tileVectorRegions(r,{nx,ny,wallWidth:80,wallHeight:80},c,0,0);
  const parts=tileParts(c,labels,nx,ny,0,0,extrude,regions),whole=extrude(boardShape(c),0,c.thickness,c);
  assert.ok(Math.abs(parts.reduce((s,p)=>s+volume(p),0)-volume(whole))<.01);

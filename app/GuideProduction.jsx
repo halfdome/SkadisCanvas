@@ -47,9 +47,10 @@ export default function GuideProduction({config:c,advanced=false,Step,AssemblyDi
   <section className="guide-group" id="guide-assemble" aria-labelledby="guide-assemble-title">
    <h2 id="guide-assemble-title">Assemble</h2>
    <Step id="assemble-wall" title="Lay out the cooled tiles" visual={<AssemblyDiagram/>}>
-    <p>Lay the tiles out face-up using the assembly map or tile names. <strong>R01</strong> is the top row; <strong>C01</strong> is the left column. Keep the configured <strong>{c.gap} mm</strong> gap between tiles.</p>
+    <p>Lay the tiles face-up. {c.backLabel?'Match the ID on the back of each tile to the assembly map.':'Use the tile names on the assembly map.'} <strong>R01</strong> is the top row and <strong>C01</strong> is the left column. Keep the configured <strong>{c.gap} mm</strong> gap between tiles.</p>
     <p>{hasSpacers(c)?'Rear spacers set the wall clearance. Check the mounting hardware against the actual holes and your wall before installation.':'Check the artwork alignment and mounting fit before fixing the tiles in place.'}</p>
-    {advanced&&<p>To make assembly easier, choose <strong>Engrave tile ID on the back</strong> in Section 05 before exporting. Mounting hardware and panel connectors are not included.</p>}
+    <p><strong>Engrave tile ID on the back</strong> is on by default in Section 05. Turn it off before exporting if you prefer a plain back.</p>
+    {advanced&&<p>Mounting hardware and panel connectors are not included.</p>}
    </Step>
   </section>
  </>;

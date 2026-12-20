@@ -40,7 +40,7 @@ test('opaque IDs are fresh and do not contain personal information',()=>{
  assert.throws(()=>createProvenance(),/Accept/);
 });
 test('rear and enclosed IDs preserve front geometry in both orientations and full-depth color',()=>{
- for(const faceDown of [true,false])for(const colorLayers of [3,25]){const c={...base,faceDown,colorLayers};inspect(c,parts(c));}
+ for(const faceDown of [true,false])for(const colorLayers of [3,25]){const c={...base,faceDown,colorLayers,backLabel:colorLayers<25};inspect(c,parts(c));}
 });
 test('IDs avoid picture mounting holes, existing row labels and spacer feet',()=>{
  const c={...base,boardDesign:'solid-picture-board',mountHoles:true,mountHoleDiameter:4.5,mountHoleInset:10,backLabel:true};inspect(c,parts(c));
@@ -48,7 +48,7 @@ test('IDs avoid picture mounting holes, existing row labels and spacer feet',()=
  try{inspect(spacerConfig,spacerTileParts(api,solid,spacerConfig,new Uint8Array([0,1,2,3]),2,2));}finally{solid.delete();ref.delete();}
 });
 test('thin tiles fail explicitly, and metadata and STL header retain the same ID',()=>{
- const thin={...base,thickness:1};assert.throws(()=>identifyParts(api,parts(thin),thin),/at least/);
+ const thin={...base,thickness:1,backLabel:false};assert.throws(()=>identifyParts(api,parts(thin),thin),/at least/);
  const result=identifyParts(api,parts(base),base),file=unzipSync(makeProject3mf([{parts:result.parts,mark:result.mark,name:'R01-C01',col:0,row:0}],base));
  const manifest=JSON.parse(strFromU8(file['Metadata/export-identification.json']));
  const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;

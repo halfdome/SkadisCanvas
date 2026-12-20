@@ -13,7 +13,7 @@ test('tile list contains only generated surface materials and the actual backing
   assert.equal(list[0].surface,true);
   assert.equal(list[1].backing,true);
   assert.equal(list[1].color,c.backing.toUpperCase());
-  const full=tileFilaments(tileParts({...c,colorLayers:25},new Uint8Array([1]),1,1));
+  const full=tileFilaments(tileParts({...c,backLabel:false,colorLayers:25},new Uint8Array([1]),1,1));
   assert.equal(full.length,1);assert.equal(full[0].backing,false);
 });
 test('reused filament merges roles while same-hex different materials remain distinct',()=>{

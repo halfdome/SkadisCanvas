@@ -1,6 +1,6 @@
 # Skadis Canvas
 
-Current release: **v1.5.0** (December 20, 2026).
+Current release: **v1.5.1** (December 20, 2026).
 
 **Corner radius** in Section 02 rounds the four corners of every tile, including corners along seams. All board styles start at 1 mm. Choose 0 mm for square corners or up to 10 mm for a stronger curve. Older projects retain their original outlines.
 
@@ -34,7 +34,7 @@ Requires Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Use `pnpm bu
 - Native Bambu Studio 0.4 mm presets for H3C, X1C, H2C, H2D, H2D Pro, H2S, X2D, X1E, X1, P2S, P1S, P1P, A2L, A1 and A1 mini. Board limits account for nozzle reach, cutter clearance and the prime tower.
 - Named Bambu filament swatches and machine-specific slicer presets for PLA Basic, Matte, Tough+, Silk+ and CF; PETG Basic, HF, Matte, Translucent and CF; ABS, ABS-GF, ASA and ASA-CF. Combined matching ranges include Basic + Matte, all PLA, PETG Basic + HF, and all PETG. The available choices depend on the printer. Use one base material across the surface and backing for easier print setup.
 - Color depth can cover every layer; at full depth the artwork colors extend through the tile with no separate backing.
-- Optional recessed rear tile IDs such as R02-C03. Engraving requires a separate backing. IDs use the same installed-wall coordinates as the 3MF plate names and assembly map.
+- Recessed rear tile IDs such as R02-C03 are on by default for new projects. Turn off **Engrave tile ID on the back** in Section 05 to skip them. Engraving requires a separate backing. IDs use the same installed-wall coordinates as the 3MF plate names and assembly map.
 - ASCII/binary STL inspection and optional bounding-box dimensions. Imported mesh geometry is not used.
 - Worker-based export with progress and cancellation. Limits: 100 boards, 160,000 samples per tile, 1.5 million samples across the design.
 

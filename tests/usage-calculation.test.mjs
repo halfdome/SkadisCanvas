@@ -6,7 +6,7 @@ import {defaults} from '../lib/geometry.mjs';
 
 test('model inputs invalidate estimates; print-bed allowances do not',()=>{
  const baseline=usageConfigKey(defaults);
- for(const [field,value] of Object.entries({width:240,rows:4,gap:2,thickness:6,slotWidth:6,slotHeight:16,pitch:50,edgeSlots:false,boardDesign:'board-with-spacers',spacerHeight:20,spacerDiameter:18,backLabel:true,layerHeight:.1,colorLayers:4,pixel:1,faceDown:false,fit:'contain',zoom:2,panX:25,panY:25,printer:'x1c',palette:['#000000'],sourcePalette:['#123456'],filaments:[{family:'Bambu PETG HF'}],backing:'#000000',backingFilament:{family:'Bambu PETG HF'}}))assert.notEqual(usageConfigKey({...defaults,[field]:value}),baseline,field);
+ for(const [field,value] of Object.entries({width:240,rows:4,gap:2,thickness:6,slotWidth:6,slotHeight:16,pitch:50,edgeSlots:false,boardDesign:'board-with-spacers',spacerHeight:20,spacerDiameter:18,backLabel:false,layerHeight:.1,colorLayers:4,pixel:1,faceDown:false,fit:'contain',zoom:2,panX:25,panY:25,printer:'x1c',palette:['#000000'],sourcePalette:['#123456'],filaments:[{family:'Bambu PETG HF'}],backing:'#000000',backingFilament:{family:'Bambu PETG HF'}}))assert.notEqual(usageConfigKey({...defaults,[field]:value}),baseline,field);
  assert.equal(usageConfigKey({...defaults,towerReserve:30,primeTowerStyle:'wall',bedMargin:8,bedWidth:300,matchFamily:'All PLA',backingLocked:false}),baseline);
 });
 

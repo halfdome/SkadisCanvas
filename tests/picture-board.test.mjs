@@ -14,7 +14,7 @@ test('solid picture style defaults to an uninterrupted slab and retains dimensio
 });
 test('optional corner holes cut every tile and all artwork layers without adding spacers',()=>{
  for(const faceDown of [true,false])for(const mountHoles of [false,true]){
-  const c={...base,faceDown,mountHoles,mountHoleDiameter:6,mountHoleInset:12};validate(c);
+  const c={...base,faceDown,backLabel:false,mountHoles,mountHoleDiameter:6,mountHoleInset:12};validate(c);
   assert.equal(pictureMountHoles(c).length,mountHoles?4:0);
   const body=solid(extrude(boardShape(c),0,c.thickness,c));
   const parts=tileParts(c,new Uint8Array([0,1,2,3]),2,2,1,0).map(solid);

@@ -18,7 +18,7 @@ test('detailed flat artwork remains closed, preserves volume and produces usage'
  }
 });
 test('detailed spacer artwork preserves the reference and estimates every filament',()=>{
- const c={...chooseBoardDesign(defaults,SPACER_BOARD),cols:1,rows:1},bytes=readFileSync('public/designs/spacer-reference.bin');
+ const c={...chooseBoardDesign(defaults,SPACER_BOARD),backLabel:false,cols:1,rows:1},bytes=readFileSync('public/designs/spacer-reference.bin');
  const reference=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));const solid=spacerSolid(api,reference,c);
  try{const parts=spacerTileParts(api,solid,c,noisy(50),50,50);assert.ok(Math.abs(volume(parts)-solid.volume())<.1);const usage=estimateUsage(api,parts,c);assert.ok(usage.grams>0);assert.equal(usage.materials.length,5);}finally{solid.delete();reference.delete();}
 });
