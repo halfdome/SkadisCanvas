@@ -31,7 +31,9 @@ function SimpleGuide({config:c}){
    <h2 id="guide-configure-title">Configure</h2>
    <p className="guide-summary">To hide unused openings, see <a className="guide-inline-link" href="#guide-step-knockout">Knockout covers</a>. For smoother outlines, go to <a className="guide-inline-link" href="#guide-step-5">05 Print layers</a>. For missing colors or speckles, try <a className="guide-inline-link" href="#guide-step-4">04 Color palette</a>.</p>
    <Step number={1} title="Printer"><p>Choose your <strong>Printer model</strong> in Section 01. Bambu settings load when you select a printer; wait for its usable tile area to appear. If loading fails, choose <strong>Retry printer settings</strong>.</p></Step>
-   <Step number={2} title="Board dimensions"><p>In Section 02, choose a <strong>Board style</strong>, then set <strong>Columns</strong>, <strong>Rows</strong> and each tile’s <strong>Board width</strong> and <strong>Board height</strong>. Stay within the printer’s usable tile area and check the total wall size.</p></Step>
+   <Step number={2} title="Board dimensions"><p>In Section 02, choose a <strong>Board style</strong>, then set <strong>Columns</strong>, <strong>Rows</strong> and each tile’s <strong>Board width</strong> and <strong>Board height</strong>. Stay within the printer’s usable tile area and check the total wall size.</p>
+    <p><strong>Corner radius</strong> rounds each tile slightly by default (1 mm). Set it to 0 mm for square corners or increase it for a softer curve. Larger curves leave more space where tiles meet.</p>
+   </Step>
    <Step id="knockout" title="Knockout covers" visual={<KnockoutPreview example/>}>
     <p>Your artwork extends across each cover. You can open just the holes you need, leaving more of the image intact.</p>
     <p>Turn on <strong>Knockout covers</strong> under <strong>Board style</strong> in Section 02. {isPictureBoard(c)?<>On a solid picture board, enable <strong>Mounting holes</strong> first. Only those four holes get covers.</>:<>On a pegboard, only the hook slots get covers.</>}</p>

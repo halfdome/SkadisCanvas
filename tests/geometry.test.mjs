@@ -28,7 +28,7 @@ test('hole pitch stays continuous across zero-gap board seams',()=>{
   assert.equal(Math.min(...lower)-Math.max(...upper),20);
 });
 test('arbitrary tile sizes clip seam slots without losing or adding material',()=>{
-  const c={...defaults,width:50,height:70,cols:2,rows:2};
+  const c={...defaults,width:50,height:70,cornerRadius:0,cols:2,rows:2};
   let tiled=0;for(let row=0;row<2;row++)for(let col=0;col<2;col++){const m=extrude(boardShape(c,col,row),0,c.thickness,c);closed(m);tiled+=volume(m);}
   const whole={...c,width:100,height:140,cols:1,rows:1};const m=extrude(boardShape(whole),0,whole.thickness,whole);closed(m);assert.ok(Math.abs(tiled-volume(m))<0.001);
 });

@@ -1,8 +1,10 @@
 # Skadis Canvas
 
-Current release: **v1.4.0** (December 19, 2026).
+Current release: **v1.5.0** (December 20, 2026).
 
-This release adds optional knockout covers across all three board styles, independent cover pattern layers, and an updated print cross-section. Covers default to two pattern layers plus one continuous layer of backing filament.
+**Corner radius** in Section 02 rounds the four corners of every tile, including corners along seams. All board styles start at 1 mm. Choose 0 mm for square corners or up to 10 mm for a stronger curve. Older projects retain their original outlines.
+
+**v1.4.0** added optional knockout covers across all three board styles, independent cover pattern layers, and an updated print cross-section. Covers default to two pattern layers plus one continuous layer of backing filament.
 
 - **v1.0** — the version before November 16, 2026; tagged at `504e1fc`, the last commit before that date in the site history.
 - **v1.1** — board-style and spacer controls, usability improvements, prime-tower sizing, filament estimates, and preview color mapping. Git tags preserve both release snapshots without rewriting prior commits.
@@ -19,7 +21,7 @@ Requires Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Use `pnpm bu
 
 - **Knockout covers** is an option for all three styles. It covers hook slots on pegboards, leaving screws accessible. Spacer slots keep the rear chamfer and use straight 5 × 15 mm mouths. On solid picture boards only the optional corner mounting holes get covers. Push tapered covers out from the back through the spacers. Choose 1–3 knockout pattern layers (default 2) independently of the board artwork. Each cover adds one uninterrupted layer of the chosen backing. Eight 0.50 mm tabs on the first layer span a 0.30 mm gap (four tabs on holes below 3.5 mm). The flat board’s inset lattice skips slots with less than 0.8 mm clearance from a tile edge. Print face-down and check the sliced tabs before printing a full wall.
 
-- **Board with spacers** preserves the supplied 200 × 200.08 mm mesh, including the original outline, slots, and mounting-hole profiles. Defaults are 10 mm spacer height and 15 mm outer diameter; height is adjustable from 2–40 mm and diameter from 10–20 mm. Width and height are adjustable. Spacer boards print face-down and support rear tile IDs. The reference is unsliced geometry; slicer reinforcement modifiers from the uploaded project are not part of the board shape.
+- **Board with spacers** keeps the original slot and mounting-hole profiles. The supplied 200 × 200.08 mm board uses a 10 mm radius. Defaults are 10 mm spacer height and 15 mm outer diameter; height is adjustable from 2–40 mm and diameter from 10–20 mm. Width and height are adjustable. Spacer boards print face-down and support rear tile IDs. The reference is unsliced geometry; slicer reinforcement modifiers from the uploaded project are not part of the board shape.
 - Parametric board width, height, thickness, staggered hole pitch and capsule slot dimensions.
 - Configurable rows, columns and installed gaps; defaults to 8 columns × 5 rows of 200 mm tiles with zero gap. One wall-wide hole lattice preserves spacing across seams. Shared-edge mode uses half-slots (and quarter-slots at junctions) that complete at tile seams, while keeping the outer wall perimeter closed. Multiples of the pitch give regular half-slots; arbitrary sizes retain the global lattice with asymmetrically split slots. Inset mode is also available.
 - PNG/JPEG/WebP/SVG artwork, fit/fill, zoom, positioning and a 1–32 surface-color budget. Preserve artwork selects unique filament swatches together from the chosen range, using the visible crop and print resolution. It identifies coherent areas of color and reserves suitable filaments for the main colors before adding shades. Main colors shows the source-to-filament priorities and insufficient budget or catalog coverage. The matching objective penalizes both lost and excessive chroma. Keep when rematching reserves selected swatches. Classic matching and older settings retain the original extract-then-match behavior.

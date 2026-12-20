@@ -85,3 +85,10 @@ Check each animation in the controls and guide. With the pointer outside, the im
 1. Load the default 8 × 5 sample and select R01-C01. Confirm the single beige surface filament in the tile details. The cross-section should still show four project colors in three rows, 22 backing layers and an open slot.
 2. Check that the only Knockout covers checkbox is in Section 02 and there are no controls in the cross-section. Enable it and check that the mural, Section 05 and the Advanced guide show the covered slots with a single backing layer in each diagram. Select a different tile and verify the schematic palette stays the same. Switch covers off in Section 02 and verify both diagrams return to the open slot.
 3. On Solid picture board, disable mounting holes. Verify the diagram has no opening. Enable mounting holes to see the open hole and check the covered version with and without spacers.
+
+## Corner radius
+
+1. In Section 02, confirm all three styles start at 1 mm on a new project. Set 0 mm, 6 mm and 10 mm. Check the enlarged corner, wall and selected tile. Width, height and tile placement must stay fixed. Switch styles and toggle covers without resetting the radius.
+2. With a multi-tile wall, verify curved junctions and square corners at 0 mm. Check the Simple and Advanced guides, including the selected radius in the Advanced wall diagram.
+3. Save and restore settings. Older flat tiles should open square and older spacer boards at 10 mm. Test a 4 mm mounting hole inset by 4 mm at radius 10 mm. Confirm the clearance warning and move the inset to 6 mm to export.
+4. Download a blank STL and a colored 3MF. In Bambu Studio inspect the first layer, backing, slot contours, tabs and mounting clearance at the chosen radius. Check the saved radius in the packaged print guide.

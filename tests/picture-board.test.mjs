@@ -9,7 +9,7 @@ function solid(part){const mesh=new api.Mesh({numProp:3,vertProperties:Float32Ar
 test('solid picture style defaults to an uninterrupted slab and retains dimensions',()=>{
  assert.equal(defaults.boardDesign,'full-flat-board');assert.equal(base.mountHoles,false);
  assert.deepEqual(slots(base),[]);assert.deepEqual(pictureMountHoles(base),[]);assert.equal(boardDepth(base),5);
- const mesh=solid(extrude(boardShape(base),0,base.thickness,base));assert.equal(mesh.status(),'NoError');assert.ok(Math.abs(mesh.volume()-120*80*5)<.01);mesh.delete();
+ const mesh=solid(extrude(boardShape(base),0,base.thickness,base));assert.equal(mesh.status(),'NoError');assert.ok(Math.abs(mesh.volume()-(120*80-4+Math.PI)*5)<.04);mesh.delete();
  const switched=chooseBoardDesign({...base,width:240,height:160},'full-flat-board');assert.equal(switched.width,240);assert.equal(switched.height,160);
 });
 test('optional corner holes cut every tile and all artwork layers without adding spacers',()=>{

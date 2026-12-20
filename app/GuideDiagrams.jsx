@@ -17,13 +17,13 @@ export function PlateSpaceDiagram(){return <figure>
 export function WallDimensionsDiagram({config:c}){
  const width=c.cols*c.width+(c.cols-1)*c.gap,height=c.rows*c.height+(c.rows-1)*c.gap;
  return <figure><svg viewBox="0 0 320 220" role="img" aria-label="Columns run across; rows run down. Total wall size includes a gap between tiles, not at the outside edges.">
-  {[0,1].flatMap(r=>[0,1,2].map(col=><rect key={`${r}-${col}`} x={48+col*80} y={38+r*68} width="70" height="58" rx="4" fill="#dce7de" stroke="#94a795"/>))}
+  {[0,1].flatMap(r=>[0,1,2].map(col=><rect key={`${r}-${col}`} x={48+col*80} y={38+r*68} width="70" height="58" rx={Math.max(0,Math.min(10,c.cornerRadius||0))} fill="#dce7de" stroke="#94a795"/>))}
   <path d="M48 22H278m-5-4 5 4-5 4M30 38V164m-4-5 4 5 4-5" stroke="#304f4a" fill="none"/>
   <text x="163" y="13" textAnchor="middle" fontSize="12">Columns →</text>
   <text transform="translate(18 103) rotate(-90)" textAnchor="middle" fontSize="12">Rows ↓</text>
   <path d="M118 175V190m10-15v15m-10-7h10" stroke="#c9834b"/>
   <text x="140" y="188" fontSize="12">Tile gap</text>
- </svg><figcaption>Grid schematic<br/>Current wall: <strong>{width.toLocaleString()} × {height.toLocaleString()} mm</strong><br/>{c.cols} columns × {c.rows} rows · {c.gap} mm gaps</figcaption></figure>;
+ </svg><figcaption>Grid schematic<br/>Current wall: <strong>{width.toLocaleString()} × {height.toLocaleString()} mm</strong><br/>{c.cols} columns × {c.rows} rows · {c.gap} mm gaps<br/>Corner radius · {c.cornerRadius} mm</figcaption></figure>;
 }
 
 export function MountingDiagram(){return <figure><svg viewBox="0 0 320 300" role="img" aria-label="Spacer side view: height is rear clearance, diameter is the outer width of a leg. Mounting-hole front view: inset runs from either tile edge to the hole center, and hole diameter is the opening width.">

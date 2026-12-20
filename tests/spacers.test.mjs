@@ -9,10 +9,10 @@ import {referenceSolid,spacerSolid,spacerTileParts,spacerBackingMesh} from '../l
 const api=await Module();api.setup();
 const bytes=readFileSync(new URL('../public/designs/spacer-reference.bin',import.meta.url));
 const reference=referenceSolid(api,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
-const c={...chooseBoardDesign(defaults,SPACER_BOARD),height:200.0800018310547,cols:1,rows:1};
+const c={...chooseBoardDesign(defaults,SPACER_BOARD),height:200.0800018310547,cornerRadius:10,cols:1,rows:1};
 const solidFromPart=p=>{const mesh=new api.Mesh({numProp:3,vertProperties:Float32Array.from(p.vertices.flat()),triVerts:Uint32Array.from(p.triangles.flat())});mesh.merge();return new api.Manifold(mesh);};
 
-test('spacer defaults preserve the supplied reference solid and its dimensions',()=>{
+test('the original 10 mm corner radius preserves the supplied reference solid and its dimensions',()=>{
   const s=spacerSolid(api,reference,c);assert.equal(s.status(),'NoError');
   assert.ok(Math.abs(s.volume()-reference.volume())<1e-6);
   const difference=s.subtract(reference);assert.ok(difference.isEmpty());difference.delete();
