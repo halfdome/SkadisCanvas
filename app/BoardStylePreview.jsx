@@ -6,13 +6,13 @@ function TurningBoard({model,playing,alt}){
   const canvas=useRef(null);
   useEffect(()=>{
     const element=canvas.current,ctx=element.getContext('2d');
-    const still=turnAngle(!playing&&model.spacers?3600:0);
+    const still=turnAngle(0,model.spacers);
     drawBoard(ctx,model,still);
     if(!playing)return;
     let frame,started,last=still;
     function tick(now){
       started??=now;
-      const angle=turnAngle(now-started);
+      const angle=turnAngle(now-started,model.spacers);
       if(angle!==last){drawBoard(ctx,model,angle);last=angle;}
       frame=requestAnimationFrame(tick);
     }
@@ -27,13 +27,13 @@ function TurningBoard({model,playing,alt}){
 }
 
 export default function BoardStylePreview({config:c}) {
-  const {boardDesign,cornerRadius,mountSpacers,mountHoles}=c;
-  const model=useMemo(()=>boardExample({boardDesign,cornerRadius,mountSpacers,mountHoles}),
-    [boardDesign,cornerRadius,mountSpacers,mountHoles]);
+  const {boardDesign,cornerRadius,mountSpacers,mountHoles,spacerHeight,spacerDiameter}=c;
+  const model=useMemo(()=>boardExample({boardDesign,cornerRadius,mountSpacers,mountHoles,spacerHeight,spacerDiameter}),
+    [boardDesign,cornerRadius,mountSpacers,mountHoles,spacerHeight,spacerDiameter]);
   const {picture,spacers,radius}=model;
   const face=picture?'Solid picture board'+(mountHoles?' with four mounting holes':' without holes'):'Slotted pegboard';
   const corners=radius===null?'Check corner radius':radius?radius+' mm corner radius':'Square corners';
-  const alt=face+(spacers?'. Four rear spacers. ':'. Flat back. ')+corners+'.';
+  const alt=face+(spacers?'. Four rear spacers, '+spacerHeight+' mm high and '+spacerDiameter+' mm across. ':'. Flat back. ')+corners+'.';
   return <figure className="board-style-preview">
     <AnimatedExample name="board style">
       {playing=><TurningBoard model={model} playing={playing} alt={alt}/>}

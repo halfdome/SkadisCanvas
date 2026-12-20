@@ -52,7 +52,7 @@ export default function AdvancedParameters({config:c,colors,Step,ColorDiagram}){
     <div className="guide-formula">Wall width = columns × tile width + (columns − 1) × gap<br/>Wall height = rows × tile height + (rows − 1) × gap</div>
    </Topic>
    <Topic title="Choose Board style">
-    <p>Each example shows a sample tile from the front and back with the corner radius set for that style. Hover over an example to reveal its playback control. On a touchscreen, tap the image to stop or play it.</p>
+    <p>Each sample shows the corner radius for its style. With spacers selected, the rear view shows the height and diameter of each leg. Hover over an example to reveal its playback control. On a touchscreen, tap the image to stop or play it.</p>
     <div className="guide-style-cards">
      {[['full-flat-board','Full flat board','Hook slots and a flat back. Adjust the slot pattern, body thickness and seam alignment.'],['board-with-spacers','Board with spacers','Hook slots and four open mounting holes. Adjust the tile size and rear legs.'],['solid-picture-board','Solid picture board','No hook slots. Use it for tiled artwork; mounting holes and mounting spacers are independently optional.']].map(([id,name,description])=><figure key={id}><h5>{name}</h5><BoardStylePreview config={guideBoardConfig(c,id)}/><figcaption>{description}</figcaption></figure>)}
     </div>

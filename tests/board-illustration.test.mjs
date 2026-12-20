@@ -40,3 +40,31 @@ test('rotation holds the front and back views and returns smoothly through the e
   assert.equal(turnAngle(7200),front);
   for(const t of [1800,5400])assert.ok(Math.abs(turnAngle(t)-Math.PI/2)<1e-8);
 });
+
+test('spacer edits open on the same rear view long enough to compare the four corners',()=>{
+  const rear=turnAngle(3600);
+  assert.ok(Math.cos(rear)<0);
+  for(const ms of [0,1000,2000])assert.equal(turnAngle(ms,true),rear);
+  assert.equal(turnAngle(4000,true),turnAngle(0));
+  const c=chooseBoardDesign(defaults,SPACER_BOARD);
+  const round=boardExample(c),square=boardExample({...c,cornerRadius:0});
+  assert.equal(round.radius,10);
+  assert.deepEqual(square.outline,[[0,0],[160,0],[160,100],[0,100],[0,0]]);
+  assert.deepEqual(round.legs,square.legs);
+  assert.equal(round.slots.length,10);
+});
+
+test('the editor and guide draw the chosen spacer lengths and diameters on all four legs',()=>{
+  for(const boardDesign of [SPACER_BOARD,PICTURE_BOARD]){
+    for(const [spacerHeight,spacerDiameter] of [[2,10],[10,15],[12.5,16.5],[40,20]]){
+      const c={...chooseBoardDesign(defaults,boardDesign),mountSpacers:true,spacerHeight,spacerDiameter};
+      const model=boardExample(c);
+      assert.deepEqual(boardExample(guideBoardConfig(c,boardDesign)),model);
+      assert.equal(model.base-model.tip,spacerHeight);
+      assert.equal(model.legs.length,4);
+      for(const {x,y,ring} of model.legs){
+        assert.ok(ring.every(([u,v])=>Math.abs(2*Math.hypot(u-x,v-y)-spacerDiameter)<1e-7));
+      }
+    }
+  }
+});
