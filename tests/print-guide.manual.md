@@ -92,3 +92,7 @@ Check each animation in the controls and guide. With the pointer outside, the im
 2. With a multi-tile wall, verify curved junctions and square corners at 0 mm. Check the Simple and Advanced guides, including the selected radius in the Advanced wall diagram.
 3. Save and restore settings. Older flat tiles should open square and older spacer boards at 10 mm. Test a 4 mm mounting hole inset by 4 mm at radius 10 mm. Confirm the clearance warning and move the inset to 6 mm to export.
 4. Download a blank STL and a colored 3MF. In Bambu Studio inspect the first layer, backing, slot contours, tabs and mounting clearance at the chosen radius. Check the saved radius in the packaged print guide.
+
+## Dense artwork
+
+Use a detailed multicolor painting on a 4 × 3 wall of 200 mm tiles in Vector Artwork at 0.4 mm with 16–32 colors. Match image colors. When dense texture triggers a spacing adjustment, compare the value above the preview and under Surface detail. Both Extracted colors and Filament preview should show the painting. Select a different tile and verify its crop and color estimate. Rematch with fewer colors or a flat illustration. Confirm the texture note disappears when the requested grid fits. Check the Simple and Advanced guide advice against both cases.

@@ -1,6 +1,6 @@
 # Skadis Canvas
 
-Current release: **v1.5.5** (December 20, 2026).
+Current release: **v1.5.6** (December 20, 2026).
 
 **Corner radius** under **Board style** in Section 02 rounds the four corners of every tile, including corners along seams. Full flat board and Board with spacers start at the original spacer radius of 10 mm. Solid picture board starts at 1 mm, even with mounting spacers. Each style remembers its own radius from 0 mm (square) to 10 mm. The rotating sample shows that radius on the artwork and backing. Spacer boards show the back first so changes to the curve, leg height and leg diameter are visible together. Older projects retain their original outlines.
 
@@ -42,7 +42,7 @@ Requires Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Use `pnpm bu
 
 ### Artwork color processing
 
-New designs use Preserve artwork, Vector Artwork geometry, 0.8 mm target sampling and Balanced cleanup. Older settings without an artwork geometry choice retain the original pixel-cell export. Finish the crop, set the physical Surface detail, choose the filament range and color budget, then Match image colors. Balanced cleanup is useful for photographed paintings; inspect lettering, eyes and small accents before exporting. Off retains the sampled texture. A crop change prompts a palette rematch. In Vector Artwork, changing detail changes geometry sampling without changing the palette extraction grid.
+New designs use Preserve artwork, Vector Artwork geometry, 0.4 mm target sampling and Balanced cleanup. Dense texture can require wider spacing to keep the shared contour graph within its boundary limit. In that case the editor displays the effective spacing above the preview and under Surface detail. The wall, selected tile, estimates and export use that same grid. Older settings without an artwork geometry choice retain the original pixel-cell export. Finish the crop, set the physical Surface detail, choose the filament range and color budget, then Match image colors. Balanced cleanup is useful for photographed paintings; inspect lettering, eyes and small accents before exporting. Off retains the sampled texture. A crop change prompts a palette rematch. In Vector Artwork, changing detail changes geometry sampling without changing the palette extraction grid.
 
 The optimizer analyzes coherent color regions on a bounded grid, groups their representative source colors, and reserves actual catalog swatches for distinct main colors before spending remaining slots on shades. At budgets of four or more, supported dark outlines and light highlights receive structural priority; they are not inserted into images that lack them. Connected area support contributes to priority, so an equally frequent scattered paint texture does not automatically outrank a solid region. Its Oklab-based objective penalizes lost hue distinctions, unwanted neutral color casts and chroma changes in either direction. Compact source-color priorities guide confident pixel assignments and survive cleanup; the full-resolution source still guides boundaries. Main colors exposes which priorities have a suitable match and which are limited by the budget or available filaments.
 
