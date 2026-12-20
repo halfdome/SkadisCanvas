@@ -1,4 +1,6 @@
-import {knockoutMask} from '../lib/knockout-geometry.mjs';
+import {useEffect,useState} from 'react';
+import Play from 'lucide-react/icons/play';
+import Square from 'lucide-react/icons/square';
 import {isKnockout,hasSpacers,isPictureBoard} from '../lib/board-designs.mjs';
 
 export default function BoardStylePreview({config:c}) {
@@ -28,16 +30,25 @@ export default function BoardStylePreview({config:c}) {
 }
 
 function KnockoutPreview(){
-  const gaps=knockoutMask({slotWidth:5,slotHeight:15}).map(r=>'M'+r.map(p=>p.join(' ')).join('L')+'Z').join('');
+  const [playing,setPlaying]=useState(false);
+  useEffect(()=>{
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update=()=>setPlaying(!motion.matches);
+    update();
+    motion.addEventListener('change',update);
+    return ()=>motion.removeEventListener('change',update);
+  },[]);
+  const label=playing?'Stop knockout animation':'Play knockout animation';
+  const Icon=playing?Square:Play;
   return <figure className="board-style-preview">
-    <svg viewBox="0 0 290 158" role="img" aria-label="Front view of artwork across three slots with eight breakaway tabs each. The middle cover is removed.">
-      <rect x="12" y="6" width="266" height="146" rx="9" fill="#dce7de"/>
-      <circle cx="98" cy="44" r="20" fill="#e4a062"/>
-      <path d="M12 82Q74 29 142 75T278 57V143Q278 152 269 152H21Q12 152 12 143Z" fill="#83aa99"/>
-      <path d="M12 119Q76 132 142 93T278 102V143Q278 152 269 152H21Q12 152 12 143Z" fill="#386c60"/>
-      {[61,229].map(x=><path key={x} transform={`translate(${x} 79) scale(7.8)`} d={gaps} fill="#1b352f"/>)}
-      <rect x="125.5" y="20.5" width="39" height="117" rx="19.5" fill="#fafbf8" stroke="#31554c" strokeWidth="2"/>
-    </svg>
-    <figcaption>0.30 mm gap · 8 tabs · center slot opened</figcaption>
+    <div className="knockout-demo">
+      <img width="600" height="380"
+        src={playing?'/designs/knockout.gif':'/designs/knockout.png'}
+        alt={playing?'All three slots start covered. A hex key presses one cover out from the front, leaving the other two intact.':'Artwork covers all three hook slots.'}/>
+      <button type="button" aria-label={label} title={label} onClick={()=>setPlaying(value=>!value)}>
+        <Icon size={14} fill="currentColor" aria-hidden="true"/>
+      </button>
+    </div>
+    <figcaption>0.30 mm gap · 8 tabs per cover</figcaption>
   </figure>;
 }

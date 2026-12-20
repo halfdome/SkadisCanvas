@@ -210,3 +210,9 @@ header nav{margin-left:auto}
 .knockout-section{position:absolute;inset:0 34%;border-inline:2px solid #f7f8f3}
 .knockout-section>div:first-child{background:#f7f8f3}
 .knockout-section>div+div{outline:1px solid #31493c66}
+
+.knockout-demo{position:relative;max-width:260px;margin:0 auto 4px}
+.knockout-demo img{display:block;width:100%;height:auto;border-radius:6px}
+.knockout-demo button{position:absolute;bottom:4px;right:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #ccd7ce;color:var(--green);background:#fff}
+.knockout-demo button:hover{background:#e4eee4}
+.knockout-demo button svg{width:14px;height:14px;margin:0}

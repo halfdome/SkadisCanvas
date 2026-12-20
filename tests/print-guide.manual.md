@@ -55,3 +55,9 @@ The production checklist was checked against the generated 3MF settings and Bamb
 2. Upload a colorful illustration. In Section 04, compare the Main colors pairs with the preview and guide. Switch cleanup between Balanced, Light and Off. Verify each hint changes, and that the cleanup control disappears with Classic matching.
 3. Select Pixel Art. Confirm the stepped-circle example, spacing description and guide selection all change. Return to Vector Artwork and check the smooth circle, 0.4 mm target and rematch guidance when the palette is stale.
 4. Use the Simple shortcuts for missing colors and smoother outlines. Verify the Advanced cleanup diagram shows the same curve in both examples. Expand, restore and close the guide, checking that the chosen mode and artwork remain unchanged.
+
+## Knockout illustration
+
+1. In Section 02, choose **Knockout board**. All slots should be covered at the start. A hex key pushes one cover through the board, then withdraws. The mural and selected tile should retain all covers throughout the animation.
+2. Use **Stop knockout animation**. Check that every cover is back and that the illustration stays still. Activate **Play knockout animation** by keyboard. Repeat in **Print guide → Advanced → Choose Board style**.
+3. With reduced motion enabled, confirm the board starts fully covered and motion starts only on request.
