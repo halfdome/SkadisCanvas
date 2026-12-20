@@ -12,4 +12,6 @@ Create focused commits with descriptive messages before running the Sites publis
 
 # User-facing changes
 
-Always update the print guide when changing controls, export behavior or printing workflows. Keep its wording and illustrations consistent with the current UI.
+Review both the Simple and Advanced print guides with every user-facing change. Update affected instructions, illustrations, animations and examples in the same change. Keep control names, defaults, dimensions and layer counts consistent with the editor and the printed result.
+
+Check the print instructions bundled with 3MF and ZIP downloads whenever settings, geometry, exports or printing steps change. Verify the affected guides against the actual workflow, including a non-default setting when the instructions depend on the selection.
