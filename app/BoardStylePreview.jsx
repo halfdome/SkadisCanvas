@@ -1,6 +1,8 @@
-import {hasSpacers,isPictureBoard} from '../lib/board-designs.mjs';
+import {knockoutMask} from '../lib/knockout-geometry.mjs';
+import {isKnockout,hasSpacers,isPictureBoard} from '../lib/board-designs.mjs';
 
 export default function BoardStylePreview({config:c}) {
+  if(isKnockout(c))return <KnockoutPreview/>;
   const picture=isPictureBoard(c),spacers=hasSpacers(c),height=Math.max(8,Math.min(48,(Number(c.spacerHeight)||10)*2));
   const radius=Math.max(5,Math.min(14,(Number(c.spacerDiameter)||15)*.65));
   const project=([x,y])=>[110+.85*x-.5*y,65+.24*x+.39*y];
@@ -22,5 +24,20 @@ export default function BoardStylePreview({config:c}) {
       <text x="145" y="181" textAnchor="middle" fill="#59655e" fontSize="11">Rear view · schematic</text>
     </svg>
     <figcaption>{spacers?<>Four rear spacers · <strong>{c.spacerHeight} mm</strong> high · <strong>Ø{c.spacerDiameter} mm</strong> per leg</>:picture?`Solid picture tile · ${c.mountHoles?'four mounting holes':'no holes'} · no spacers`:'Flat back · no spacers'}</figcaption>
+  </figure>;
+}
+
+function KnockoutPreview(){
+  const gaps=knockoutMask({slotWidth:5,slotHeight:15}).map(r=>'M'+r.map(p=>p.join(' ')).join('L')+'Z').join('');
+  return <figure className="board-style-preview">
+    <svg viewBox="0 0 290 158" role="img" aria-label="Front view of artwork across three slots with eight breakaway tabs each. The middle cover is removed.">
+      <rect x="12" y="6" width="266" height="146" rx="9" fill="#dce7de"/>
+      <circle cx="98" cy="44" r="20" fill="#e4a062"/>
+      <path d="M12 82Q74 29 142 75T278 57V143Q278 152 269 152H21Q12 152 12 143Z" fill="#83aa99"/>
+      <path d="M12 119Q76 132 142 93T278 102V143Q278 152 269 152H21Q12 152 12 143Z" fill="#386c60"/>
+      {[61,229].map(x=><path key={x} transform={`translate(${x} 79) scale(7.8)`} d={gaps} fill="#1b352f"/>)}
+      <rect x="125.5" y="20.5" width="39" height="117" rx="19.5" fill="#fafbf8" stroke="#31554c" strokeWidth="2"/>
+    </svg>
+    <figcaption>0.30 mm gap · 8 tabs · center slot opened</figcaption>
   </figure>;
 }

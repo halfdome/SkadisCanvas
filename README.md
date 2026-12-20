@@ -15,6 +15,8 @@ Requires Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Use `pnpm bu
 
 - **Full flat board** is the default board design (8 columns × 5 rows): a flat pegboard with configurable slots. Saved settings include its design identifier; older settings files use this default.
 
+- **Knockout board** keeps artwork over unused hook slots. Each cover has 1–3 colored layers plus one uninterrupted layer of the chosen backing. Eight 0.50 mm tabs on the first layer span a 0.30 mm gap. The inset lattice skips slots with less than 0.8 mm clearance from a tile edge. Print face-down and check the sliced tabs before printing a full wall.
+
 - **Board with spacers** preserves the supplied 200 × 200.08 mm mesh, including the original outline, slots, and mounting-hole profiles. Defaults are 10 mm spacer height and 15 mm outer diameter; height is adjustable from 2–40 mm and diameter from 10–20 mm. Width and height are adjustable. Spacer boards print face-down and support rear tile IDs. The reference is unsliced geometry; slicer reinforcement modifiers from the uploaded project are not part of the board shape.
 - Parametric board width, height, thickness, staggered hole pitch and capsule slot dimensions.
 - Configurable rows, columns and installed gaps; defaults to 8 columns × 5 rows of 200 mm tiles with zero gap. One wall-wide hole lattice preserves spacing across seams. Shared-edge mode uses half-slots (and quarter-slots at junctions) that complete at tile seams, while keeping the outer wall perimeter closed. Multiples of the pitch give regular half-slots; arbitrary sizes retain the global lattice with asymmetrically split slots. Inset mode is also available.
