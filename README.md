@@ -1,6 +1,8 @@
 # Skadis Canvas
 
-Current release: **v1.3.0** (December 1, 2026).
+Current release: **v1.4.0** (December 19, 2026).
+
+This release adds optional knockout covers across all three board styles, independent cover pattern layers, and an updated print cross-section. Covers default to two pattern layers plus one continuous layer of backing filament.
 
 - **v1.0** — the version before November 16, 2026; tagged at `504e1fc`, the last commit before that date in the site history.
 - **v1.1** — board-style and spacer controls, usability improvements, prime-tower sizing, filament estimates, and preview color mapping. Git tags preserve both release snapshots without rewriting prior commits.

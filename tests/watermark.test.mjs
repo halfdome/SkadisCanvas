@@ -56,5 +56,6 @@ test('thin tiles fail explicitly, and metadata and STL header retain the same ID
  assert.ok(strFromU8(file['3D/3dmodel.model']).includes(`<metadata name="Generator">Skadis Canvas ${version}</metadata>`));
  assert.equal(manifest.provenance.exportId,base.provenance.exportId);assert.equal(manifest.tiles[0].mark.exportId,base.provenance.exportId);
  assert.match(strFromU8(file['Metadata/service-terms.txt']),/third-party|Third-party/);
- assert.ok(new TextDecoder().decode(makeStl(result.parts[0],base.provenance).slice(0,80)).includes(base.provenance.exportId));
+ const header=new TextDecoder().decode(makeStl(result.parts[0],base.provenance).slice(0,80));
+ assert.ok(header.startsWith(`Skadis ${version} ID ${base.provenance.exportId} `));
 });
